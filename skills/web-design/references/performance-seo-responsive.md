@@ -60,3 +60,58 @@ How to hit them:
 
 ## Final pass
 Run Lighthouse or an equivalent, check the vitals, run the accessibility checklist, test on real devices, and view the page with images and JavaScript slow or off to see what breaks.
+
+
+## SEO integration in the build (advanced)
+
+### Choose the rendering strategy by content type
+| Content | Strategy | Why |
+|---|---|---|
+| Marketing, docs, blog | Static generation (SSG) with incremental revalidation | Fast, cacheable, fully crawlable HTML |
+| Catalog or listings that change often | Server-side rendering (SSR) with CDN caching, or ISR | Fresh HTML for crawlers and users |
+| Logged-in app screens | Client rendering is fine | Not meant to be indexed: add `noindex` |
+| Interactive widgets on content pages | Islands or partial hydration | Keep JS small |
+
+Search engines can run JavaScript, but rendering is deferred and can fail. Put titles, headings, main content, and internal links in the initial HTML.
+
+### Metadata checklist per page
+```html
+<title>Adjustable standing desks: buying guide | Brand</title>
+<meta name="description" content="How to choose a standing desk: frame, motor, height range and price, tested.">
+<link rel="canonical" href="https://example.com/guides/standing-desks">
+<meta property="og:title" content="..."><meta property="og:description" content="...">
+<meta property="og:image" content="https://example.com/og/standing-desks.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://example.com/en/guide">
+<link rel="alternate" hreflang="ar" href="https://example.com/ar/guide">
+<link rel="alternate" hreflang="x-default" href="https://example.com/guide">
+```
+Titles are unique and match the page's real topic. Descriptions are written for people. Canonical points to the preferred URL (self-referencing on normal pages). Each language version links to all the others, and each page lists itself too.
+
+### Structured data (JSON-LD)
+```html
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Adjustable standing desks: buying guide",
+ "datePublished":"2026-12-04","author":{"@type":"Person","name":"Author Name"},
+ "image":["https://example.com/img/desk.jpg"]}
+</script>
+```
+Mark up only what is visible on the page. Validate with the Rich Results Test and Schema Markup Validator. Typical types: Article, Product, BreadcrumbList, FAQPage (limited display), Organization, LocalBusiness, VideoObject.
+
+### Crawl and index control
+- `robots.txt` controls crawling, not indexing. Use `<meta name="robots" content="noindex">` or the `X-Robots-Tag` header to keep pages out of results, and do not also block them in robots.txt (the crawler must read the tag).
+- XML sitemap with canonical URLs and accurate `lastmod`, referenced from robots.txt and submitted in Search Console.
+- Paginated and faceted URLs: let useful ones be crawlable with real links, canonicalize or block parameter explosions.
+- Use proper status codes: 200, 301 for permanent moves, 404 or 410 for gone pages. Soft 404s (a 200 page that says "not found") hurt.
+- Redirect chains stay short. Keep old URLs redirected after a migration and monitor Search Console coverage.
+
+### Page experience and SEO overlap
+- Core Web Vitals are measured from real users (CrUX). Fix with field data first, lab data second.
+- Mobile first: the mobile version is what gets indexed. Content and structured data must match desktop.
+- Image SEO: descriptive file names, `alt`, responsive `srcset`, image sitemap for important images, and a stable URL.
+- Internal linking: descriptive anchors, shallow depth (important pages within three clicks), no orphan pages.
+- Heading structure reflects the outline of the content, not styling.
+- International: separate URLs per language, `lang` attribute, hreflang pairs, no automatic redirect by IP alone.
+
+### Measuring
+Search Console (queries, coverage, CWV report), a field RUM tool using the `web-vitals` library, Lighthouse CI in the pipeline with budgets (for example LCP under 2.5 s, JS under a set KB), and log or analytics checks for crawl errors.
