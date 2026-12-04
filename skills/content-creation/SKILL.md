@@ -1,50 +1,32 @@
 ---
 name: content-creation
-description: Plan and write content for social posts, short videos, articles, and newsletters, in the audience's own language and voice. Use when asked for captions, scripts, hooks, content calendars, or to repurpose one idea across formats.
+description: Expert content production for social video, stories, posts, articles, and newsletters: retention-driven scripting, source verification, voice and dialect, platform mechanics, measurement loops, series and repurposing, and production checklists. Use when asked for captions, scripts, hooks, content calendars, fact-checked news posts, or to repurpose one idea across formats.
 ---
 
 # Content creation
 
-Content works when it gives a specific person something they want in the first seconds and keeps its promise. This skill covers the workflow from idea to finished piece.
+Content succeeds when it gives a specific person something they want in the first seconds, tells the truth, and keeps its promise.
 
-## 1. Define the piece
+## Workflow
 
-Answer in one line each: **audience**, **one idea**, **desired action** (watch, share, follow, click), **platform and format**, **language and dialect**. Write in the audience's natural register. If the audience speaks a regional dialect, use it consistently and do not mix registers by accident.
+1. **Define the piece:** audience, one idea, desired action, platform and format, language and dialect.
+2. **Verify first:** build a fact log (claim, source, time, verification) per `references/advanced-content-systems.md`. Hold or trim anything unresolved.
+3. **Script by beats:** hook, context, build, payoff, using the timing table in the reference and `references/format-playbook.md` for lengths per format.
+4. **Pair words and visuals:** each line has a matching licensed image or clip, and a name never sits over someone else's face.
+5. **Package:** front-loaded caption, subtitles, safe margins, a few relevant hashtags, correct aspect ratio.
+6. **Check and approve:** run the production checklist, get the account owner's approval before publishing.
+7. **Measure and iterate:** review hold, completion, shares, follows weekly and log what was published.
 
-## 2. Check the facts
+## Rules
 
-- Every claim that can be checked must be checked against a source you can name. Prefer the primary source (the company, the person, the official page) over reposts.
-- Use numbers exactly as the source states them and say what they measure.
-- If sources disagree, do not publish the disputed point. Say what is confirmed.
-- Use only images, clips, and audio you have the right to use. Attribute where the license asks.
+- Specific beats vague. Names, numbers, places.
+- The hook must be true to the content.
+- Quotes verbatim and attributed. Allegations stated as allegations.
+- Write for the ear in voiceover, and in the audience's own register.
+- One idea per piece. One action at the end.
+- Disclose sponsorship and synthetic media as platforms require, and respect copyright.
 
-## 3. Hook, body, payoff
+## References
 
-- **Hook (first 1 to 3 seconds or first line):** the most surprising, useful, or specific fact. Not a greeting, not the channel name.
-- **Body:** one idea, in the order the viewer needs it. Cut anything that does not serve the idea.
-- **Payoff:** deliver what the hook promised, then one clear action. Do not add three.
-
-See `references/format-playbook.md` for lengths and structure by format.
-
-## 4. Writing rules
-
-- Short sentences. Concrete nouns and verbs. Cut filler and hype words.
-- Say the name or number rather than "a big star" or "huge figures".
-- Spoken scripts: write for the ear. Read aloud, trim anything you stumble on. Spell numbers the way they are spoken.
-- No false urgency, no invented quotes, no claims you cannot source.
-- Hashtags: a few relevant ones, not a wall.
-
-## 5. Packaging
-
-- Captions front-load the key line, since feeds truncate.
-- Subtitles on all video. Check they match the audio.
-- Visuals: one idea per frame, legible text at phone size, safe margins for each platform's UI overlays.
-- Keep brand elements (logo, end card) consistent.
-
-## 6. Repurposing
-
-One researched idea can become: a short video, a still post, a story, a thread, a newsletter item. Rewrite for each format; do not paste one into another. Keep a log of what was published to avoid repeats.
-
-## 7. Before publishing
-
-Checklist: facts sourced, names spelled correctly, numbers correct, rights cleared, caption matches the media, tone fits the topic (no jokes on tragedies), and a human with authority over the account has approved the post.
+- `references/advanced-content-systems.md`: retention scripting, sourcing workflow, voice and Egyptian Arabic notes, platform mechanics, measurement loop, series, production checklist, article and newsletter craft.
+- `references/format-playbook.md`: lengths and structures by format, hook patterns, calendar template.
