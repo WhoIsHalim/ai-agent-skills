@@ -8,12 +8,12 @@ The skills are written from scratch. Each one combines what several public sourc
 
 | Skill | What it covers |
 |---|---|
-| [web-design](skills/web-design) | Design decisions, responsive layout and images, accessibility, performance, search visibility |
-| [backend](skills/backend) | Data models, API design, auth, errors, reliability |
-| [content-creation](skills/content-creation) | Captions, short video scripts, fact checks, repurposing |
-| [code-review](skills/code-review) | Review passes, actionable comments, checklist |
-| [testing-qa](skills/testing-qa) | Test planning, levels, edge cases, debugging, flaky tests |
-| [cybersecurity](skills/cybersecurity) | Defensive security: threat modeling, secure coding, hardening, incident response |
+| [web-design](skills/web-design) | Library selection (components, animation), buttons and controls, motion and interaction patterns, responsive layout, accessibility, performance, SEO integration |
+| [backend](skills/backend) | API design and logic, database design at scale (indexing, migrations, caching, partitioning), auth, reliability, MCP servers |
+| [content-creation](skills/content-creation) | Retention scripting, sourcing and fact logs, voice and dialect, platform mechanics, measurement |
+| [code-review](skills/code-review) | Approval standard, risk-based depth, large and AI-generated changes, comment craft, automation |
+| [testing-qa](skills/testing-qa) | Test architecture, Playwright patterns, contract and performance testing, flaky triage, release gates |
+| [cybersecurity](skills/cybersecurity) | OWASP Top 10:2025 playbook, pipeline security testing, incident response, cloud hardening, AI agent security |
 
 ## Roadmap
 
