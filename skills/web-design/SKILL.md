@@ -1,60 +1,53 @@
 ---
 name: web-design
-description: Design and build web interfaces with a clear point of view, solid usability, and accessibility. Use when creating or reshaping a page, component, landing page, dashboard, or design system, or when asked to make a UI look better.
+description: Expert guidance for designing and building web interfaces: design direction, component and animation library selection, buttons and controls, motion and interaction patterns, responsive layout, accessibility, performance, and SEO integration. Use when creating or reshaping a page, component, landing page, dashboard, or design system, or when asked to make a UI look or feel better.
 ---
 
 # Web design
 
-Good web design is a set of decisions made for one specific subject and audience. Generic output comes from skipping those decisions. This skill covers how to make them, then how to build them well.
+Use this skill to make decisions, not to restate basics. Start with the brief, pick the tools deliberately, build to a measured quality bar, and verify in a real browser.
 
-## 1. Pin down the brief before touching code
+## Workflow
 
-Write down, in a few lines:
-- **Subject:** what this product or page is actually about.
-- **Audience:** who uses it, on what device, in what mood.
-- **Primary job:** the one thing the page must help someone do.
-- **Constraints:** brand assets, framework, browser support, performance budget.
+1. **Brief (5 lines):** subject, audience and device, primary job of the page, brand and technical constraints, success metric (conversion, task time, LCP).
+2. **Direction:** choose a visual point of view drawn from the subject's world. Write a token plan (color, type, space, shape, motion) and a rough layout. Reject any choice that would fit any similar product unchanged.
+3. **Stack decision** using `references/component-and-ui-libraries.md`. Default to native HTML and CSS, add primitives only for complex widgets, add one animation library at most.
+4. **Build** with the references below. Real content, not lorem ipsum.
+5. **Verify:** render at 360, 768, 1280 px, light and dark, keyboard only, throttled network. Check against accessibility, performance, and SEO references. Fix and look again.
 
-If any of these is missing and cannot be inferred from the project or conversation, propose a concrete answer and confirm it. Do not design for "a modern SaaS".
+## Where to go for each decision
 
-## 2. Make a small design plan
+| Question | Reference |
+|---|---|
+| Which component, styling, form, table, chart, or icon library? Which native features are safe now? | `references/component-and-ui-libraries.md` |
+| How to style and build buttons, toggles, loading states? | `references/buttons-and-controls.md` |
+| Animation tool choice, view transitions, scroll effects, JS interaction patterns, motion performance | `references/motion-and-interaction.md` |
+| Tokens, dark mode, layout toolkit, RTL and Arabic, the five screen states, forms | `references/design-system-and-layout.md` |
+| Core Web Vitals, responsive images, fonts, cross-browser testing, SEO rendering strategy, metadata, structured data | `references/performance-seo-responsive.md` |
+| Contrast, keyboard, focus, forms, media, target size | `references/accessibility-checklist.md` |
 
-Before building, produce a compact token set:
-- **Color:** 4 to 6 named values (background, surface, text, muted text, accent, danger). Check text contrast (see `references/accessibility-checklist.md`).
-- **Type:** one or two families, a defined scale (for example 1.25 ratio), line heights, and the weights used.
-- **Space and shape:** a spacing scale (4 or 8 px base), one radius rule, one elevation rule.
-- **Layout:** a sentence describing the structure plus a rough ASCII wireframe.
+## Opinionated defaults
 
-Then critique the plan against the brief. If a choice would fit any similar product unchanged, replace it with something drawn from the subject's own world (its materials, vocabulary, imagery).
+- Semantic HTML, then CSS, then JS. If a native element or CSS feature does the job, use it.
+- Never hand-build comboboxes, menus, dialogs with focus traps, date pickers, or tabs. Use a primitive library.
+- One focal point per screen. Spend visual boldness in one place and keep the rest quiet.
+- Animate `transform` and `opacity`, keep durations under 350 ms for UI, always honor `prefers-reduced-motion`.
+- Reserve space for everything that loads (images, embeds, fonts) to keep layout shift near zero.
+- Ship the HTML that search engines and users need on first response.
+- Write interface copy for the user's goal: verbs on buttons, errors that say how to fix.
 
-## 3. Build with these defaults
+## Signs of generic output (revise if you see them)
 
-- Semantic HTML first: `header`, `nav`, `main`, `section`, `button`, `a`. Use a button for actions and a link for navigation.
-- Mobile first. Start at 360 px wide, add breakpoints where the content breaks, not at device names.
-- CSS custom properties for the tokens above. Keep selectors low in specificity and avoid `!important`.
-- Fluid type and spacing with `clamp()` where it helps. Keep body line length under about 75 characters.
-- Real content. Write true headings and copy for the subject. Lorem ipsum hides layout problems.
-- Images: set width and height, use `loading="lazy"` below the fold, supply `alt` that describes purpose.
-- Motion: only for feedback to a user action or one deliberate entrance. Respect `prefers-reduced-motion`.
-- Every interactive element has hover, focus-visible, active, and disabled states.
+- Identical rounded cards for every section, soft grey shadows, gradient washes as decoration.
+- One accented word in every headline, an uppercase eyebrow above every heading.
+- Default font stack with default spacing and a stock hero.
+- Animations on every element with the same fade-up.
+- Hover-only affordances, outline removed with no replacement, color-only status.
 
-## 4. Hierarchy and restraint
+## Definition of done
 
-- One focal point per screen. Make it clearly the largest, highest-contrast, or most isolated element.
-- Group by proximity before adding borders or boxes. Whitespace is cheaper than lines.
-- Limit emphasis. If everything is bold, nothing is.
-- Spend visual boldness in one place and keep the rest quiet.
-- Avoid template tells: identical rounded cards for everything, gradient washes as decoration, an eyebrow label above every heading, stock hero with one accented word.
-
-## 5. Writing in the interface
-
-Name things by what the user wants, not by how the system works. Buttons say what happens ("Save changes"). Keep one name for one action through the whole flow. Error messages say what went wrong and how to fix it.
-
-## 6. Verify
-
-Render it. Check at 360, 768, and 1280 px. Tab through the page with the keyboard. Run the checklists in `references/accessibility-checklist.md` and `references/performance-seo-responsive.md`. Fix issues, then look again. Do not call the work done from the code alone.
-
-## References
-
-- `references/accessibility-checklist.md`: contrast, keyboard, forms, and media checks.
-- `references/performance-seo-responsive.md`: Core Web Vitals, responsive images, fonts, buttons, cross-browser checks, and search visibility.
+- Contrast, keyboard, and screen reader basics pass (`accessibility-checklist.md`).
+- LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less on a mid-range phone profile.
+- Works in current Chrome, Safari (iOS too), Firefox, Edge, with fallbacks for features marked "newly available".
+- Titles, descriptions, canonical, structured data, and sitemap in place for indexable pages.
+- Visual check done with screenshots at three widths in both themes.
