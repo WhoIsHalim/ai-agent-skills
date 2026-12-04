@@ -1,50 +1,40 @@
 ---
 name: cybersecurity
-description: Defensive security guidance for applications and systems: threat modeling, secure coding, dependency and secret hygiene, hardening, and incident response basics. Use when reviewing code or architecture for security, fixing vulnerabilities, or preparing for an incident. Defensive use on systems you own or are authorized to test.
+description: Defensive security for applications, cloud, and AI systems: threat modeling, OWASP Top 10:2025 review, secure coding patterns, supply chain controls, pipeline security testing, hardening, incident response, and securing LLM agents against prompt injection. Use for security reviews, fixing vulnerabilities, designing secure systems, or preparing for incidents. Only for systems you own or are authorized to assess.
 ---
 
 # Cybersecurity (defensive)
 
-Scope: protect systems you own or are explicitly authorized to assess. Do not provide help attacking systems without authorization.
+Scope: protect systems you own or are explicitly authorized to assess. Do not assist attacks on systems without authorization.
 
-## 1. Threat model first
+## Workflow
 
-Answer four questions: What are we protecting (data, accounts, money, availability)? Who might attack it and why? How could they (entry points, trust boundaries)? What do we do about it? Sketch a data-flow diagram, mark where trust changes, and apply STRIDE (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) at each boundary. Record risks with likelihood, impact, and decision (fix, mitigate, accept).
+1. **Scope and assets:** what data and actions matter, who the adversaries are, which trust boundaries exist.
+2. **Threat model:** data-flow diagram, STRIDE per boundary, abuse cases for business flows. Record risk, decision, owner.
+3. **Review against the standard:** go through `references/owasp-top10-2025-playbook.md` category by category, then the API and LLM lists it links.
+4. **Code-level patterns:** `references/secure-coding.md` for injection, XSS, access control, crypto, deserialization, files, SSRF.
+5. **Automate:** add the pipeline checks listed in the playbook (secrets, SAST, dependency, container, IaC, DAST).
+6. **Prepare to respond:** `references/incident-response-and-ai-security.md` for the runbook, cloud and container hardening, and agent security.
 
-## 2. Secure coding essentials
+## Prioritization
 
-See `references/secure-coding.md` for detail and examples.
-- Treat all external input as hostile. Validate on the server, encode for the output context.
-- Parameterize queries. Never build SQL, shell commands, or HTML from raw input.
-- Authenticate well and authorize every object access on the server.
-- Use vetted crypto libraries with modern defaults. TLS everywhere. Hash passwords with argon2id, scrypt, or bcrypt.
-- Fail closed. Errors give users little detail and logs enough detail.
+Rank findings by exploitability times impact times exposure. A reachable, unauthenticated flaw on sensitive data beats a theoretical flaw behind admin login. Use CVSS for communication, add EPSS and CISA KEV to decide what to fix first.
 
-## 3. Secrets and dependencies
+## Heuristics for reviewers
 
-- No secrets in source control. Scan history for them, and rotate any that leaked.
-- Use a secret manager or environment injection. Scope credentials to least privilege and short life.
-- Pin and update dependencies. Run software composition analysis. Remove what you do not use.
-- Verify package names and sources to avoid typosquatting.
+- Follow untrusted data from entry to sink. Name each sink: query, command, template, file path, URL fetch, deserializer, HTML output, LLM prompt.
+- At each object access ask: where is ownership checked?
+- At each secret ask: where is it stored, who can read it, how is it rotated?
+- At each dependency ask: who maintains it, how is it pinned and verified?
+- At each failure path ask: does it fail closed, and does it leak?
+- At each AI integration ask: what untrusted text reaches the model, and what can the model do with tools?
 
-## 4. Hardening
+## Output format for findings
 
-- Least privilege for users, services, tokens, and cloud roles.
-- Default deny network rules. Expose only what is needed.
-- Keep systems patched. Turn off unused services and default accounts.
-- Multi-factor authentication for admin and developer access.
-- Security headers for web apps: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, frame protections, and cookies with Secure, HttpOnly, SameSite.
-- Backups that are tested and kept offline or immutable.
+Title, severity with reasoning, affected component and version, reproduction steps (authorized target only), impact, fix with code or config, and a regression test. Report privately and allow time to fix.
 
-## 5. Detect and respond
+## Do not
 
-- Log authentication events, privilege changes, and access to sensitive data. Protect and retain logs. Alert on anomalies.
-- Incident steps: identify, contain, eradicate, recover, review. Preserve evidence before wiping. Communicate through a planned channel. Write a blameless review and track the fixes.
-
-## 6. Reporting findings
-
-For each issue give: title, severity, affected component, how to reproduce (on authorized targets), impact, and a recommended fix. Rate severity with an agreed scheme such as CVSS and explain the reasoning. Report privately to the owner and allow time to fix.
-
-## 7. Prompt injection and AI systems
-
-When an application passes untrusted text to a language model with tools or private data, treat that text as untrusted input. Do not let it choose tools, send data out, or change permissions. Separate instructions from data, give the model least privilege, require user approval for consequential actions, and log tool calls.
+- Run scans or exploits against systems without written authorization.
+- Store or paste real secrets in reports or tickets.
+- Invent your own cryptography or hide weak controls behind obscurity.
