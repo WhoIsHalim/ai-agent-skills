@@ -1,59 +1,50 @@
 ---
 name: backend
-description: Design and implement backend services and APIs: data models, endpoints, auth, errors, and reliability. Use when building or reviewing server-side code, REST or RPC APIs, database schemas, background jobs, or service integrations.
+description: Expert guidance for backend systems: API design and logic, database schema design for large projects, indexing, migrations, scaling and caching, authentication and sessions, reliability, observability, deployment, and building tool servers for AI agents. Use when designing, building, or reviewing server-side code, APIs, data models, background jobs, or integrations.
 ---
 
 # Backend engineering
 
-Build services that are boring to operate: predictable contracts, safe data handling, clear failure behavior.
+Make decisions with evidence. Measure load and data size, choose the simplest design that meets them, and leave a clear path to the next step of scale.
 
-## 1. Clarify before designing
+## Workflow
 
-Establish: who calls this (browser, mobile, other services), expected load, data sensitivity, consistency needs, and what already exists in the repo. Match the existing language, framework, and conventions unless there is a strong reason not to.
+1. **Frame the problem:** callers and clients, read/write ratio, expected data size at 1 year and 3 years, latency and availability targets, data sensitivity, existing stack. Match the repo's conventions.
+2. **Model data first** (`references/database-at-scale.md`): entities, keys, constraints, access patterns, then indexes that serve those patterns.
+3. **Design the contract** (`references/api-design.md`): resources, errors, pagination, idempotency, concurrency control, versioning. Write it in OpenAPI before coding.
+4. **Secure it** (`references/auth-and-sessions.md`): authentication method, object-level authorization, secrets.
+5. **Make it survive failure** (`references/reliability-observability-deploy.md`): timeouts, retries, queues, health checks, metrics, safe rollout.
+6. **Verify with data:** load test realistic scenarios, run `EXPLAIN` on the top queries, run migrations on production-sized copies, test authorization as a matrix.
 
-## 2. Model the data first
+## Decision map
 
-- List entities and the relationships between them. Choose primary keys deliberately (UUIDv7 or bigint sequences; avoid exposing sequential ids where enumeration matters).
-- Normalize by default. Denormalize only for a measured read need.
-- Enforce rules in the database: NOT NULL, UNIQUE, foreign keys, CHECK constraints.
-- Add indexes for actual query patterns, and confirm with the query planner. Every index slows writes.
-- Make migrations forward-only, small, and safe to run during deploys (add nullable column, backfill, then enforce).
-- Store money as integer minor units or decimal, never float. Store timestamps in UTC.
+| Question | Go to |
+|---|---|
+| REST vs GraphQL vs gRPC, Problem Details errors, keyset pagination, idempotency keys, ETags, webhooks, rate limiting algorithms, versioning | `references/api-design.md` |
+| Schema patterns (multi-tenancy, JSONB, soft delete, time series), index types, query tuning, isolation and locks, queues in Postgres, zero-downtime migrations, pooling, replicas, partitioning, sharding, caching layers, datastore choice | `references/database-at-scale.md` |
+| Password hashing parameters, sessions, JWT pitfalls, OAuth, CORS, authorization testing | `references/auth-and-sessions.md` |
+| Resilience patterns, golden signals, config and secrets, deployment, incident habits | `references/reliability-observability-deploy.md` |
+| Exposing a backend to AI agents (MCP), consuming third-party APIs | `references/building-mcp-and-integrations.md` |
 
-## 3. Design the API
+## Principles that hold at every scale
 
-See `references/api-design.md` for conventions. Short version:
-- Resource-oriented URLs, correct verbs, correct status codes.
-- Validate input at the boundary and reject unknown or malformed fields with a clear error.
-- Paginate every list. Prefer cursor pagination for large or changing sets.
-- Make unsafe retries safe: idempotency keys on create-style POSTs.
-- Version deliberately. Additive changes are not breaking; removals and meaning changes are.
+- Constraints in the database, validation at the boundary, authorization on every object.
+- One relational database until a measured limit says otherwise. Fix queries and indexes before adding infrastructure.
+- Every external call has a timeout. Retry only idempotent work, with backoff and jitter.
+- Every write path that can be retried is idempotent.
+- Migrations are backward compatible with the running code: expand, migrate, contract.
+- Pagination, rate limits, and size limits exist from day one.
+- Observe first: you cannot tune what you cannot see.
 
-## 4. Authentication and authorization
+## Anti-patterns to flag
 
-- Authenticate with a proven mechanism (session cookies with SameSite and HttpOnly, or short-lived tokens). Never roll your own crypto.
-- Hash passwords with argon2id, scrypt, or bcrypt.
-- Authorize on the server for every request, at the object level, not only the route. Check that this user may touch this record.
-- Keep secrets in a secret manager or environment, never in the repo or logs.
+- Offset pagination on large tables, `SELECT *` in hot paths, N+1 queries.
+- Business rules in controllers, transactions held across network calls.
+- Shared mutable global state, unbounded queues, retries without caps.
+- Auth checks only at the route, trusting client-provided ids, prices, or roles.
+- Caching without an invalidation plan, caching per-user data under shared keys.
+- Premature microservices or sharding, and "NoSQL because scale" without access patterns.
 
-## 5. Errors, logging, and observability
+## Done means
 
-- Return a consistent error shape with a stable machine code and a human message. Do not leak stack traces or SQL.
-- Log structured events with a request id. Never log secrets, tokens, or full personal data.
-- Expose health and readiness endpoints. Emit metrics for latency, error rate, and saturation.
-
-## 6. Reliability
-
-- Set timeouts on every outbound call. Retry only idempotent operations, with exponential backoff and jitter. Cap retries.
-- Use transactions around multi-step writes. Keep them short.
-- Push slow or fallible work to a queue with retries and a dead-letter path. Make handlers idempotent.
-- Apply rate limits and request size limits.
-- Shut down gracefully: stop accepting work, finish in-flight requests.
-
-## 7. Performance
-
-Measure before optimizing. Look first for N+1 queries, missing indexes, unbounded result sets, and chatty network calls. Cache with a clear invalidation story and a TTL.
-
-## 8. Done means
-
-Tests cover the happy path, validation failures, authorization failures, and one failure of each dependency. The migration runs on a copy of realistic data. The README or API docs describe how to run it and call it.
+Top queries explained and indexed, migrations tested on realistic data, authorization matrix tested, load test result recorded, dashboards and alerts exist for latency, errors, and saturation, runbook for the main failure modes, and API docs with examples.
