@@ -1,44 +1,35 @@
 ---
 name: code-review
-description: Review code changes for correctness, security, maintainability, and tests, and write feedback that is specific and actionable. Use when asked to review a diff, pull request, or file, or to self-review before opening a PR.
+description: Expert code review: approval standard, priority order of what to examine, risk-based depth, handling large changes, reviewing AI-generated code, writing precise comments, and review automation. Use when reviewing a diff or pull request, preparing a change for review, or setting up review practices.
 ---
 
 # Code review
 
-The goal is to find real problems and help the author ship. Review the change, not the person.
+The goal is better code health over time while keeping authors moving. Approve changes that clearly improve the system, block changes that make it worse, and make every comment useful.
 
-## 1. Understand the intent
+## Workflow
 
-Read the description, linked issue, and tests first. State the goal in one sentence. If you cannot, ask before reviewing details.
+1. **Intent:** read the description, issue, and tests first. State the goal in one sentence.
+2. **Risk triage:** classify the change (see the table in `references/reviewing-at-expert-level.md`) and choose depth accordingly.
+3. **Passes:** design, functionality, complexity, tests, naming and docs, consistency. Use `references/review-checklist.md` for the detailed checks.
+4. **Comment:** specific, labeled, with reasoning and a concrete path forward.
+5. **Verdict:** approve, approve with minor comments, or request changes, with a summary of what you checked and what you did not run.
 
-## 2. Review in passes
+## Comment format
 
-1. **Design:** does the change fit the architecture? Is it in the right place? Is there a simpler approach?
-2. **Correctness:** trace the main path and the edge cases: empty input, null, large input, concurrency, time zones, partial failure, retries.
-3. **Security:** see `references/review-checklist.md`. Untrusted input, authorization, secrets, injection, unsafe deserialization.
-4. **Tests:** do they fail without the change? Do they cover failure paths? Are they deterministic?
-5. **Readability:** names, function size, comments that explain why, dead code.
-6. **Operations:** logging, metrics, migrations, config, backward compatibility, rollout and rollback.
+`[blocker | suggestion | nit | question | praise]` file:line, what is wrong, why it matters, how to fix or what to ask.
 
-## 3. Write useful comments
+Example: `[blocker] orders.py:88: discount comes from the request body and is applied without a tier check, so any caller can set 100%. Compute it from the account record on the server and add a test for a client-supplied value.`
 
-- Say what is wrong, why it matters, and a concrete fix or question.
-- Label severity: **blocker** (must fix), **suggestion** (should consider), **nit** (optional style), **question**.
-- Give evidence: the line, the input that breaks it, the failing scenario.
-- Prefer questions over commands when unsure ("What happens if this list is empty?").
-- Praise good decisions briefly and specifically.
+## Principles
 
-Example:
-> **blocker** `orders.py:88`: `discount` is read from the request body and applied without checking the user's tier, so any caller can set 100%. Compute it server-side from the account record.
+- Technical facts and data outrank preference. Style guides settle style.
+- Block for correctness, security, data loss, or clear harm to code health. Mark everything else as a suggestion or nit.
+- Review every line you are asked to approve. If you cannot, say so.
+- Ask for a split instead of reviewing a tangled change.
+- Treat AI-generated code as a draft: verify that APIs exist, run it, and check that tests assert real behavior.
 
-## 4. Scope discipline
+## References
 
-Review what changed. Raise unrelated problems separately. Ask for a split if the change mixes refactoring with behavior.
-
-## 5. Verdict
-
-End with a summary: what the change does, the blockers, the overall call (approve, approve with suggestions, request changes). If you did not run the code or tests, say so.
-
-## 6. As an author
-
-Self-review the diff before asking others. Keep changes small. Explain the why in the description. Respond to every comment, and thank reviewers for catches.
+- `references/reviewing-at-expert-level.md`: standard, priority order, risk-based depth, large changes, AI-generated code, comment craft, speed, author checklist, automation.
+- `references/review-checklist.md`: detailed checklist by area.
