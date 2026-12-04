@@ -1,53 +1,42 @@
 ---
 name: testing-qa
-description: Plan and write automated and manual tests, find edge cases, and debug failures. Use when asked to add tests, improve coverage, design a test plan, reproduce a bug, or fix flaky tests.
+description: Expert testing and QA: test strategy by layer, designing for testability, Playwright end-to-end patterns, API and contract testing, database and migration tests, performance testing, flaky test triage, mutation testing, exploratory testing, and release gates. Use when planning tests, adding coverage, debugging failures, or fixing flaky suites.
 ---
 
 # Testing and QA
 
-Tests exist to give fast, trustworthy answers about whether the software works.
+Aim for fast, trustworthy feedback that catches the bugs you actually have. Choose tests by risk and by where defects occur, not by a coverage number.
 
-## 1. Decide what to test
+## Workflow
 
-List behaviors, not functions. For each: the normal case, the boundaries, invalid input, and failure of each dependency. Rank by risk (money, data loss, security, high traffic) and test the riskiest first.
+1. **Risk map:** list behaviors by impact and likelihood (money, data loss, security, traffic). Test the top risks first.
+2. **Choose the layer** with the table in `references/test-architecture-and-web-testing.md`: unit for logic, integration with real dependencies for data and boundaries, contract for service seams, few end-to-end tests for critical journeys.
+3. **Make it testable:** inject clocks and clients, keep logic pure, isolate data per test.
+4. **Write tests as specifications:** names state behavior, one reason to fail, assert outcomes.
+5. **Run in CI** with parallelism, traces and screenshots on failure, and flake tracking.
+6. **Plan releases:** use `references/test-plan-template.md` and gates for migrations, rollback, and monitoring.
 
-## 2. Pick the right level
+## Decision shortcuts
 
-| Level | Use for | Traits |
-|---|---|---|
-| Unit | Pure logic, parsing, calculations | Fast, no I/O |
-| Integration | Database, queues, HTTP between components | Real dependencies where cheap |
-| End to end | A few critical user journeys | Slow, keep the count small |
-| Manual / exploratory | New features, usability, odd paths | Time-boxed, notes kept |
+| Situation | Do this |
+|---|---|
+| Bug report | Reproduce, minimize, write the failing test first, fix, keep the test |
+| New endpoint | Happy path, validation, authorization matrix (including other-tenant access), idempotency, pagination bounds |
+| UI flow | Role-based Playwright locators, auto-waiting assertions, stub third parties, one axe scan |
+| Parser or serializer | Property-based round-trip tests |
+| Slow or flaky suite | Triage by cause, fix the app race if one is revealed, quarantine with owner and deadline |
+| Performance concern | Define the SLO, load test realistic traffic, profile the bottleneck |
+| Migration | Run up and down on realistic data, check locks and query plans |
 
-Prefer many unit tests, fewer integration tests, and a handful of end to end tests.
+## Never
 
-## 3. Write good tests
+- Sleep to synchronize. Wait for a condition.
+- Mock the unit under test, or the database in tests that claim to verify queries.
+- Share mutable fixtures between tests.
+- Chase 100 percent coverage while risky paths stay untested.
 
-- Name tests for the behavior: `rejects_expired_token`, not `test1`.
-- Arrange, act, assert. One reason to fail per test.
-- Assert outcomes users or callers see, not private implementation.
-- Keep tests independent and order-free. Each sets up its own data.
-- Use fakes for the network, clock, and randomness so runs are deterministic.
-- Add a regression test for every bug before fixing it. Watch it fail, then pass.
+## References
 
-See `references/edge-case-catalog.md` for inputs that commonly break things.
-
-## 4. Reproduce and debug
-
-1. Reproduce the failure reliably and reduce it to the smallest case.
-2. Form a hypothesis, then test it with a log, assertion, or debugger. Change one thing at a time.
-3. Fix the cause, not the symptom. Add the regression test.
-4. Re-run the wider suite.
-
-## 5. Flaky tests
-
-Common causes: shared state, time and sleeps, ordering, network, randomness, concurrency. Fix by isolating state, injecting the clock, waiting on conditions instead of fixed delays, and seeding randomness. Quarantine a flaky test only with a tracked issue.
-
-## 6. Manual test plan format
-
-Scope, environment, test cases (steps, expected result), risks, and exit criteria. Record actual results with build version, and file bugs with steps, expected, actual, and evidence.
-
-## 7. Coverage
-
-Coverage shows what is untested, not what is well tested. Use it to find gaps, not as a target to game. Mutation testing, where available, checks whether tests actually detect changes.
+- `references/test-architecture-and-web-testing.md`: layers, testability, Playwright, API and contract tests, database and migration tests, performance, flaky triage, mutation testing, exploratory, release gates.
+- `references/test-plan-template.md`: plan skeleton.
+- `references/edge-case-catalog.md`: inputs that commonly break software.
