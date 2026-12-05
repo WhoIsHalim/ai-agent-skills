@@ -1,6 +1,11 @@
 ---
 name: devops
-description: Expert guidance for shipping and operating services: CI/CD pipeline design, build caching and test sharding, artifact promotion across environments, deploy and rollback strategies, containers and Kubernetes, infrastructure as code, secrets, observability, on-call and cost. Use when setting up or fixing a pipeline, containerising a service, deploying to cloud or Kubernetes, or making a system operable.
+description: >-
+  Expert guidance for shipping and operating services: CI/CD pipeline design, build caching and test
+  sharding, artifact promotion across environments, deploy and rollback strategies, containers and
+  Kubernetes, infrastructure as code, secrets, observability, on-call and cost. Use when setting up or
+  fixing a pipeline, containerising a service, deploying to cloud or Kubernetes, or making a system
+  operable.
 ---
 
 # DevOps
