@@ -5,6 +5,11 @@ description: >-
   large changes, reviewing AI-generated code, writing precise comments, and review automation. Use
   when reviewing a diff or pull request, preparing a change for review, or setting up review
   practices.
+  Do NOT use for writing the feature under review (backend, web-design), a whole-system security audit (cybersecurity), or designing the test suite (testing-qa).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: []
 ---
 
 # Code review
