@@ -1,0 +1,39 @@
+# Build once, test in parallel, promote the same digest. The migration gate runs
+# before the image stage, so a migration that locks a table cannot reach prod.
+name: ci
+on: { push: { branches: [main] }, pull_request: {} }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { shard: [1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Shard the suite
+        run: pytest -q --splits 4 --group ${{ matrix.shard }} --splitting-algorithm least_duration
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block unsafe migrations
+        run: python3 skills/backend/scripts/migration_safety_check.py db/migrations/*.sql
+  image:
+    needs: [test, migrations]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/build-push-action@v6
+        id: build
+        with:
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Deploy the digest that was tested
+        run: echo "deploy ${{ steps.build.outputs.digest }} with the release tool"
