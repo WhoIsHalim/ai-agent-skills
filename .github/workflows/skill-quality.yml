@@ -1,0 +1,24 @@
+name: Skill quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate skill structure, links and descriptions
+        run: python3 scripts/check_skills.py --strict-duplicates
+      - name: Validate the claims register
+        run: python3 scripts/check_claims.py
+      - name: Check the claim sources still answer
+        if: github.event_name == 'schedule'
+        run: python3 scripts/check_claims.py --urls || true
