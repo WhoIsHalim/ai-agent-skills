@@ -1,6 +1,10 @@
 ---
 name: mobile
-description: Expert guidance for building mobile apps: choosing native, React Native, Flutter or a PWA, then screen architecture, lists and images that stay at 60 fps, offline sync, push and deep links, store release and staged rollout, crash and startup budgets, and mobile-specific accessibility. Use when building, reviewing, shipping or debugging an iOS or Android app.
+description: >-
+  Expert guidance for building mobile apps: choosing native, React Native, Flutter or a PWA, then
+  screen architecture, lists and images that stay at 60 fps, offline sync, push and deep links, store
+  release and staged rollout, crash and startup budgets, and mobile-specific accessibility. Use when
+  building, reviewing, shipping or debugging an iOS or Android app.
 ---
 
 # Mobile engineering
@@ -12,7 +16,7 @@ Mobile is a constrained runtime with an approval gate in front of every release.
 1. **Pick the stack from the requirement, not the fashion** (table below). Write the choice and the reason down; it is the most expensive decision to reverse.
 2. **Budget before building:** cold start, app size, memory, battery, and the worst device you support. Set numbers, then measure on a real low-end device, not a simulator.
 3. **Design the data layer for offline first** (`references/offline-and-sync.md`): local store, sync rules, conflict policy, retry, and what the user sees when the network is gone.
-4. **Build screens from the platform's own patterns:** navigation stack, back behaviour, safe areas, keyboard avoidance, permission prompts at the moment of need.
+4. **Build screens from the platform's own patterns** (`references/react-native-patterns.md` for lists, images, state, animation, deep links and OTA): navigation stack, back behaviour, safe areas, keyboard avoidance, permission prompts at the moment of need.
 5. **Instrument before release:** crash-free sessions, startup time, slow frames, network failure rate, and a way to kill a bad release (staged rollout, feature flag, or server-side switch).
 6. **Ship small and watch** (`references/release-and-quality.md`): staged rollout, crash alerts, rollback plan.
 
