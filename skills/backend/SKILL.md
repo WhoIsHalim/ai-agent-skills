@@ -14,7 +14,8 @@ Make decisions with evidence. Measure load and data size, choose the simplest de
 3. **Design the contract** (`references/api-design.md`): resources, errors, pagination, idempotency, concurrency control, versioning. Write it in OpenAPI before coding.
 4. **Secure it** (`references/auth-and-sessions.md`): authentication method, object-level authorization, secrets.
 5. **Make it survive failure** (`references/reliability-observability-deploy.md`): timeouts, retries, queues, health checks, metrics, safe rollout.
-6. **Verify with data:** load test realistic scenarios, run `EXPLAIN` on the top queries, run migrations on production-sized copies, test authorization as a matrix.
+6. **Harden for scale** (`references/production-hardening.md`): capacity, timeouts and backpressure, pooling, locks, background work, multi-tenancy, and the scans that keep it safe.
+7. **Verify with data:** load test realistic scenarios, run `EXPLAIN` on the top queries, run migrations on production-sized copies, test authorization as a matrix.
 
 ## Decision map
 
