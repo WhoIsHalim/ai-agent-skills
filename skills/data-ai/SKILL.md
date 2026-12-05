@@ -14,7 +14,8 @@ Most AI features fail for boring reasons: the retrieval was wrong, nobody measur
 3. **Build the evaluation set before the feature** (`references/llm-evaluation-and-cost.md`): 50-200 real examples with expected outcomes, including the nasty ones. No eval, no iteration; you will otherwise ship regressions you cannot see.
 4. **Get retrieval right before touching the prompt** (`references/rag-and-retrieval.md`). A perfect prompt over the wrong chunks produces confident nonsense.
 5. **Budget latency and cost per request**, then enforce it: token caps, model tiering, caching, streaming, and a hard stop.
-6. **Guard the edges:** input validation, output schema validation, permission checks on retrieved data, and a fallback when the model fails.
+6. **Serve it properly** (`references/production-serving.md`): throughput and batching, isolation and quotas, caching, the failure modes and what to do about each.
+7. **Guard the edges:** input validation, output schema validation, permission checks on retrieved data, and a fallback when the model fails.
 
 ## Approach decision
 
