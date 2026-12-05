@@ -23,22 +23,77 @@ regional/
 
 ## Country matrix
 
-Status legend: **verified** means the core legal facts are read from official sources; **skeleton** means the file exists with sources listed and gaps marked; **to do** means no file yet.
+**Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
+
+**Coverage on 2026-12-05: 0 verified, 6 partial, 51 not yet covered, of 57.**
+
+Status legend:
+
+- **verified** - every legal fact in the file is read from an official source and no open items are left in it.
+- **partial** - the file exists, some facts are verified from official sources, and the open items are listed inside the file. Partial is not coverage.
+- **not yet covered** - no file yet.
 
 | Region | Country | Status | File |
 |---|---|---|---|
-| Gulf | United Arab Emirates | skeleton | `uae/data-protection-and-payments.md` |
-| Gulf | Saudi Arabia | verified (law dates and regulator) | `saudi/data-protection-and-payments.md` |
-| Gulf | Qatar | verified (law identity and regulator), dates open | `qatar/data-protection-and-payments.md` |
-| Gulf | Bahrain | verified (law identity, signing date, commencement rule) | `bahrain/data-protection-and-payments.md` |
-| Gulf | Oman | verified (decree, gazette issue, regulator, one-year commencement rule) | `oman/data-protection-and-payments.md` |
-| Gulf | Kuwait | to do | |
-| Levant and Iraq | Jordan, Lebanon, Iraq, Syria, Palestine | to do | |
-| North Africa | Egypt | draft, law-firm sourced | `skills/backend/references/egypt-payments-and-data-protection.md` |
-| North Africa | Morocco, Algeria, Tunisia, Libya, Sudan | to do | |
-| Non-Arab | Turkey, Pakistan, Indonesia, Malaysia, Nigeria | to do | |
+| Gulf and Arabian Peninsula | Bahrain | partial | `bahrain/data-protection-and-payments.md` |
+| Gulf and Arabian Peninsula | Kuwait | not yet covered |  |
+| Gulf and Arabian Peninsula | Oman | partial | `oman/data-protection-and-payments.md` |
+| Gulf and Arabian Peninsula | Qatar | partial | `qatar/data-protection-and-payments.md` |
+| Gulf and Arabian Peninsula | Saudi Arabia | partial | `saudi/data-protection-and-payments.md` |
+| Gulf and Arabian Peninsula | United Arab Emirates | partial | `uae/data-protection-and-payments.md` |
+| Gulf and Arabian Peninsula | Yemen | not yet covered |  |
+| Levant and Iraq | Iraq | not yet covered |  |
+| Levant and Iraq | Jordan | not yet covered |  |
+| Levant and Iraq | Lebanon | not yet covered |  |
+| Levant and Iraq | Palestine | not yet covered |  |
+| Levant and Iraq | Syria | not yet covered |  |
+| North Africa | Algeria | not yet covered |  |
+| North Africa | Egypt | partial (draft, law-firm sourced, needs re-sourcing) | `skills/backend/references/egypt-payments-and-data-protection.md` |
+| North Africa | Libya | not yet covered |  |
+| North Africa | Morocco | not yet covered |  |
+| North Africa | Sudan | not yet covered |  |
+| North Africa | Tunisia | not yet covered |  |
+| Horn of Africa | Comoros | not yet covered |  |
+| Horn of Africa | Djibouti | not yet covered |  |
+| Horn of Africa | Somalia | not yet covered |  |
+| West and Central Africa | Benin | not yet covered |  |
+| West and Central Africa | Burkina Faso | not yet covered |  |
+| West and Central Africa | Cameroon | not yet covered |  |
+| West and Central Africa | Chad | not yet covered |  |
+| West and Central Africa | Cote d'Ivoire | not yet covered |  |
+| West and Central Africa | Gabon | not yet covered |  |
+| West and Central Africa | Gambia | not yet covered |  |
+| West and Central Africa | Guinea | not yet covered |  |
+| West and Central Africa | Guinea-Bissau | not yet covered |  |
+| West and Central Africa | Mali | not yet covered |  |
+| West and Central Africa | Mauritania | not yet covered |  |
+| West and Central Africa | Niger | not yet covered |  |
+| West and Central Africa | Nigeria | not yet covered |  |
+| West and Central Africa | Senegal | not yet covered |  |
+| West and Central Africa | Sierra Leone | not yet covered |  |
+| West and Central Africa | Togo | not yet covered |  |
+| East and Southern Africa | Mozambique | not yet covered |  |
+| East and Southern Africa | Uganda | not yet covered |  |
+| Iran and Central Asia | Afghanistan | not yet covered |  |
+| Iran and Central Asia | Iran | not yet covered |  |
+| Iran and Central Asia | Kazakhstan | not yet covered |  |
+| Iran and Central Asia | Kyrgyzstan | not yet covered |  |
+| Iran and Central Asia | Tajikistan | not yet covered |  |
+| Iran and Central Asia | Turkmenistan | not yet covered |  |
+| Iran and Central Asia | Uzbekistan | not yet covered |  |
+| South Asia | Bangladesh | not yet covered |  |
+| South Asia | Maldives | not yet covered |  |
+| South Asia | Pakistan | not yet covered |  |
+| Southeast Asia | Brunei | not yet covered |  |
+| Southeast Asia | Indonesia | not yet covered |  |
+| Southeast Asia | Malaysia | not yet covered |  |
+| Caucasus and Europe | Albania | not yet covered |  |
+| Caucasus and Europe | Azerbaijan | not yet covered |  |
+| Caucasus and Europe | Turkey | not yet covered |  |
+| South America | Guyana | not yet covered |  |
+| South America | Suriname | not yet covered |  |
 
-Egypt currently lives inside the backend skill because it was written for that skill's audience. It moves here when its facts are re-read from official sources.
+Egypt currently lives inside the backend skill because it was written for that skill's audience. It moves here, and its facts move to official sources, when North Africa is worked.
 
 ## Language and script
 
