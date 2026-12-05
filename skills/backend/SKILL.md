@@ -5,6 +5,11 @@ description: >-
   projects, indexing, migrations, scaling and caching, authentication and sessions, reliability,
   observability, deployment, and building tool servers for AI agents. Use when designing, building, or
   reviewing server-side code, APIs, data models, background jobs, or integrations.
+  Do NOT use for infrastructure, pipelines or Kubernetes (devops), UI and layout (web-design), or reviewing an existing diff (code-review).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: []
 ---
 
 # Backend engineering
