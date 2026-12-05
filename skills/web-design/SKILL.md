@@ -60,3 +60,8 @@ Use this skill to make decisions, not to restate basics. Start with the brief, p
 - Works in current Chrome, Safari (iOS too), Firefox, Edge, with fallbacks for features marked "newly available".
 - Titles, descriptions, canonical, structured data, and sitemap in place for indexable pages.
 - Visual check done with screenshots at three widths in both themes.
+
+## Scripts
+
+- `scripts/visual_check.mjs`: screenshots at three widths in both themes, axe violations, lab LCP and CLS, and it fails on serious or critical findings.
+  `node scripts/visual_check.mjs https://example.com ./shots`
