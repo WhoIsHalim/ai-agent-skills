@@ -1,0 +1,24 @@
+{
+  "documents": [
+    {"id": "refunds", "text": "A refund can be requested within 14 days of delivery. Refunds return to the original payment method within five business days after approval. Partial refunds apply when only part of an order is returned. Refund requests after 14 days are handled as goodwill credit and need a supervisor approval note. Refund of shipping fees happens only when the whole order is returned because of a defect."},
+    {"id": "returns", "text": "Returns are accepted for unused items in original packaging. The customer pays return shipping unless the item arrived damaged. Return labels are generated in the account area and expire after 30 days. Once a return is received at the warehouse, inspection takes two business days before any money moves."},
+    {"id": "cancellation", "text": "Orders can be cancelled free of charge before the shipping label is created. After the label exists, cancellation is a return: the parcel must be refused or sent back within 14 days. Subscription cancellations take effect at the end of the current billing period and no partial refund is issued. Cancelling a subscription never cancels orders already placed."},
+    {"id": "shipping", "text": "Standard shipping arrives in three to five business days. Express shipping arrives next business day if the order is placed before 14:00 local time. Shipping to remote regions adds two days. Tracking links activate within 24 hours of dispatch. Delivery to a pickup point requires photo identification."},
+    {"id": "pricing", "text": "Prices include local tax for consumers. Business accounts see prices excluding tax and receive a monthly invoice. Volume discounts start at 50 units and are quoted per order. Price changes never apply retroactively to an invoice that has already been issued. Currency is fixed at the time the order is placed."},
+    {"id": "invoices", "text": "Invoices are issued when an order ships, not when it is placed. Business accounts can download invoices as PDF from the billing page. A corrected invoice is issued after any refund, and the original stays in the account for audit. VAT numbers are validated before the first invoice is issued and re-validated yearly."},
+    {"id": "security", "text": "Two-factor authentication is required for accounts with billing access. Sessions expire after 30 days of inactivity. Password resets are valid for 30 minutes and invalidate all other sessions. Support never asks for a password or a one-time code. Login attempts from a new country require email confirmation."},
+    {"id": "warranty", "text": "Every product carries a two year warranty against manufacturing defects. The warranty does not cover water damage, physical impact, or normal wear. A warranty claim needs the order number and photographs of the fault. Replacement ships before the faulty unit is returned only for business accounts with a clean claim history."}
+  ],
+  "queries": [
+    {"query": "how long do I have to ask for a refund", "relevant": ["refunds"]},
+    {"query": "can I cancel after the label was created", "relevant": ["cancellation"]},
+    {"query": "when does express delivery arrive", "relevant": ["shipping"]},
+    {"query": "do prices include tax for business accounts", "relevant": ["pricing"]},
+    {"query": "is two factor authentication mandatory for billing", "relevant": ["security"]},
+    {"query": "what happens to my sessions after a password reset", "relevant": ["security"]},
+    {"query": "when is the invoice issued for a shipped order", "relevant": ["invoices"]},
+    {"query": "does the warranty cover water damage", "relevant": ["warranty"]},
+    {"query": "who pays return shipping for a damaged item", "relevant": ["returns", "refunds"]},
+    {"query": "how long does warehouse inspection take", "relevant": ["returns"]}
+  ]
+}
