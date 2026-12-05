@@ -10,6 +10,9 @@ These skills are original writing. Each was composed by studying several public 
 | code-review | Google Engineering Practices (code review standard, what to look for, writing comments) | Approval standard, priority order, comment craft |
 | testing-qa | Playwright documentation (locators, auto-waiting, sharding, trace and visual testing), Anthropic's public `webapp-testing` skill (reconnaissance-then-action), common test architecture practice | Locator strategy, waiting, shard distribution, trace and visual testing, layers |
 | content-creation | Platform creator guidance and editorial fact-checking practice | Format lengths, hook structure, source checks |
+| mobile | React Native and Expo documentation, Apple Human Interface Guidelines and App Store Review Guidelines, Google Play policy, platform accessibility guidance | Stack trade-offs, list and image performance, offline and sync patterns, store requirements, quality metrics |
+| devops | Docker and Kubernetes documentation, PostgreSQL documentation on concurrent index builds, the twelve-factor app | Image and runtime hygiene, deploy and rollback, migration safety, operability defaults |
+| data-ai | Retrieval and evaluation practice (hybrid search, reciprocal rank fusion, LLM-as-judge rubrics), provider documentation on prompt caching and batching | Retrieval architecture, eval design, cost and latency budgets |
 
 Licenses: each source keeps its own license (for example, web.dev and Google Search Central text is published under Creative Commons, W3C documents under the W3C document license, MDN text under CC BY-SA). Because the text here is rewritten, those licenses do not transfer, but the ideas and numbers belong to their authors, so they are credited above. If you spot a missing credit or an error, open an issue.
 
@@ -23,3 +26,5 @@ The examples in `examples/` were run before publishing, and these specific claim
 - PostgreSQL: `CREATE INDEX CONCURRENTLY` cannot run inside a transaction block, and a failed build leaves an `INVALID` index that must be dropped and rebuilt; declarative partitioning prunes only when the query filters on the partition key.
 - Playwright: `--shard=x/y` splits a suite, and `fullyParallel` decides whether shards balance by test or by file.
 - shadcn/ui: components ship for Base UI, React Aria and Radix across its styles (from the project changelog).
+
+The web-design, backend, testing-qa, cybersecurity and code-review skills, and every example, were checked this way. The mobile, devops and data-ai skills were written from established practice and the sources above, without re-reading each vendor page on that date; treat their version-specific details (store policy numbers, API requirements, framework defaults) as needing a check before you rely on them.

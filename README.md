@@ -14,6 +14,9 @@ The skills are written from scratch. Each one combines what several public sourc
 | [code-review](skills/code-review) | Approval standard, risk-based depth, large and AI-generated changes, comment craft, automation |
 | [testing-qa](skills/testing-qa) | Test architecture, Playwright patterns, contract and performance testing, flaky triage, release gates |
 | [cybersecurity](skills/cybersecurity) | OWASP Top 10:2025 playbook, pipeline security testing, incident response, cloud hardening, AI agent security |
+| [mobile](skills/mobile) | Stack choice, React Native patterns, offline sync, store release and staged rollout, crash and startup budgets |
+| [devops](skills/devops) | CI/CD pipelines, artifact promotion, deploy and rollback, containers and Kubernetes, observability, cost |
+| [data-ai](skills/data-ai) | Prompt vs RAG vs fine-tune, hybrid retrieval and reranking, eval harness and regression gates, cost and latency |
 
 ## Examples
 
@@ -32,7 +35,7 @@ Five of the six use only the Python standard library or a plain browser. Nothing
 
 ## Roadmap
 
-mobile, devops, data-ai, docs-writing, research, product-management, seo-marketing, social-media, video-editing.
+docs-writing, research, product-management, seo-marketing, social-media, video-editing.
 
 ## Using a skill
 
