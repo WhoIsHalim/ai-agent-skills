@@ -5,6 +5,11 @@ description: >-
   screen architecture, lists and images that stay at 60 fps, offline sync, push and deep links, store
   release and staged rollout, crash and startup budgets, and mobile-specific accessibility. Use when
   building, reviewing, shipping or debugging an iOS or Android app.
+  Do NOT use for web-only responsive work (web-design), backend service design (backend), or store marketing copy and ASO content (content-creation).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [web-design]
 ---
 
 # Mobile engineering
