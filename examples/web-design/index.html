@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design reference page</title>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#">Meridian</a>
+  <nav aria-label="Main">
+    <a href="#controls">Controls</a>
+    <a href="#motion">Motion</a>
+    <a href="#layout">Layout</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>One page that shows the decisions, not the theory.</h1>
+    <p class="lede">Tokens, button states, an animated dialog, scroll reveal, a view transition, and a container query card. Everything here runs on native CSS and a few lines of JavaScript.</p>
+    <div class="row">
+      <button class="btn btn-primary" id="save">Save changes</button>
+      <button class="btn btn-secondary" id="open-dialog">Open dialog</button>
+      <button class="btn btn-ghost" id="switch-view">Switch view</button>
+    </div>
+  </section>
+
+  <section id="controls">
+    <h2>Button states</h2>
+    <p class="note">Hover, focus with Tab, and press Save changes to see the async state. The spinner and label swap keep the button width stable.</p>
+    <div class="row">
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+      <button class="btn btn-primary is-loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Saving</button>
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>Scroll reveal</h2>
+    <div class="reveal-grid">
+      <article class="card reveal"><h3>Observe, do not listen</h3><p>One IntersectionObserver, unobserved after the first reveal. No scroll handler, no layout reads.</p></article>
+      <article class="card reveal"><h3>Cheap properties</h3><p>Only transform and opacity animate. Nothing here triggers layout or paint on every frame.</p></article>
+      <article class="card reveal"><h3>Respect the setting</h3><p>With reduced motion the content is visible immediately, with no movement.</p></article>
+    </div>
+  </section>
+
+  <section id="layout">
+    <h2>Container query card</h2>
+    <p class="note">The same component changes shape based on the width of its container, not the viewport. Resize the window to see it.</p>
+    <div class="panels">
+      <div class="panel">
+        <article class="stat">
+          <p class="stat-label">Revenue</p>
+          <p class="stat-value">1.42M</p>
+          <p class="stat-delta is-up">+8.4%</p>
+        </article>
+      </div>
+      <div class="panel panel-wide">
+        <article class="stat">
+          <p class="stat-label">Revenue</p>
+          <p class="stat-value">1.42M</p>
+          <p class="stat-delta is-up">+8.4%</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="views">
+    <h2>View transition</h2>
+    <div class="views" id="views">
+      <div class="view view-list">
+        <p><strong>List view</strong></p>
+        <p>Switch view uses the same-document View Transitions API where the browser supports it, and swaps instantly where it does not.</p>
+      </div>
+      <div class="view view-grid" hidden>
+        <p><strong>Grid view</strong></p>
+        <p>The transition is declared in CSS with a view-transition-name, so the change reads as one movement rather than a flash.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">Publish this page?</h2>
+  <p>It will be visible to anyone with the link. You can unpublish at any time.</p>
+  <form method="dialog" class="row">
+    <button class="btn btn-primary">Publish</button>
+    <button class="btn btn-secondary">Cancel</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

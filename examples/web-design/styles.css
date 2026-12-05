@@ -1,0 +1,163 @@
+/* Tokens: one source of truth. Every colour, space and radius below comes from here. */
+:root {
+  color-scheme: light dark;
+  --surface: #fbfaf7;
+  --surface-raised: #ffffff;
+  --text: #1b1a17;
+  --text-muted: #5f5c55;
+  --line: #e3ded3;
+  --accent: #1f6f5c;
+  --accent-text: #ffffff;
+  --danger: #a3281c;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3.5rem;
+  --radius: 0.5rem;
+  --radius-pill: 999px;
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --font: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #14140f;
+    --surface-raised: #1d1d18;
+    --text: #f2efe6;
+    --text-muted: #a8a49a;
+    --line: #32322b;
+    --accent: #7fd6b8;
+    --accent-text: #0d1b16;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+main, .site-header { max-width: 68rem; margin: 0 auto; padding: 0 var(--space-3); }
+section { padding-block: var(--space-5); border-top: 1px solid var(--line); }
+h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 22ch; margin: 0 0 var(--space-2); }
+h2 { font-size: 1.35rem; margin: 0 0 var(--space-2); }
+h3 { font-size: 1rem; margin: 0 0 var(--space-1); }
+p { max-width: 62ch; }
+.lede { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 var(--space-3); }
+.note { color: var(--text-muted); font-size: 0.9rem; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-3); padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 650; letter-spacing: -0.01em; color: inherit; text-decoration: none; }
+.site-header nav { display: flex; gap: var(--space-3); }
+.site-header nav a { color: var(--text-muted); text-decoration: none; font-size: 0.92rem; }
+.site-header nav a:hover { color: var(--text); }
+
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* One button rule set, variants only change tokens. */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-border: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 2.75rem;              /* 44px touch target */
+  padding: 0 var(--space-3);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: inherit; font-weight: 550; font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease), background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { --btn-bg: var(--accent); --btn-fg: var(--accent-text); --btn-border: var(--accent); }
+.btn-secondary { --btn-bg: var(--surface-raised); --btn-border: var(--line); }
+.btn-ghost { --btn-fg: var(--accent); }
+.btn-ghost:hover:not(:disabled) { --btn-bg: color-mix(in oklab, var(--accent) 12%, transparent); }
+
+.btn.is-loading { pointer-events: none; }
+.spinner {
+  width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+.reveal-grid { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+
+/* Scroll reveal: state is in a class, motion is optional. */
+/* Hidden only when JavaScript is present, so a failed script never hides content. */
+.reveal { transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+.js .reveal { opacity: 0; transform: translateY(14px); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Container query: the card adapts to its container, not the viewport. */
+.panels { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .panels { grid-template-columns: 1fr 2fr; } }
+.panel { container-type: inline-size; }
+.stat {
+  display: grid; gap: 0.25rem;
+  background: var(--surface-raised); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: var(--space-3);
+}
+.stat-label { margin: 0; color: var(--text-muted); font-size: 0.85rem; }
+.stat-value { margin: 0; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+.stat-delta { margin: 0; font-size: 0.9rem; }
+.stat-delta.is-up { color: var(--accent); }
+@container (min-width: 22rem) {
+  .stat { grid-template-columns: 1fr auto; align-items: baseline; }
+  .stat-label { grid-column: 1 / -1; }
+}
+
+/* Same-document view transition. */
+.views { position: relative; }
+.view { padding: var(--space-3); border: 1px dashed var(--line); border-radius: var(--radius); }
+.view-list { view-transition-name: view; }
+.view-grid { view-transition-name: view; }
+::view-transition-old(view) { animation: fade-out 160ms var(--ease); }
+::view-transition-new(view) { animation: fade-in 200ms var(--ease); }
+@keyframes fade-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; transform: scale(1.02); } }
+
+/* Dialog: the popover-era animation approach, with a fallback that still works. */
+dialog {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-raised); color: var(--text);
+  padding: var(--space-3); max-width: 32rem;
+  opacity: 0; transform: translateY(8px) scale(0.98);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease), overlay 180ms allow-discrete, display 180ms allow-discrete;
+}
+dialog[open] { opacity: 1; transform: none; }
+@starting-style {
+  dialog[open] { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+dialog::backdrop { background: rgb(0 0 0 / 0); transition: background 180ms var(--ease); }
+dialog[open]::backdrop { background: rgb(0 0 0 / 0.45); }
+@starting-style { dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
