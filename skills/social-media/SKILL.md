@@ -1,6 +1,10 @@
 ---
 name: social-media
-description: Expert guidance for running social accounts: choosing platforms and formats, hook and caption craft, posting cadence, cross-posting without looking duplicated, community replies and moderation, crisis response, and measurement that means something. Use when planning a posting schedule, writing captions, deciding what to post where, or reviewing how an account is performing.
+description: >-
+  Expert guidance for running social accounts: choosing platforms and formats, hook and caption craft,
+  posting cadence, cross-posting without looking duplicated, community replies and moderation, crisis
+  response, and measurement that means something. Use when planning a posting schedule, writing
+  captions, deciding what to post where, or reviewing how an account is performing.
 ---
 
 # Social media
