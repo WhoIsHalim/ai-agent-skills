@@ -1,0 +1,137 @@
+{
+  "skill": "video-editing",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "video-editing-001",
+      "type": "happy",
+      "prompt": "A 90-second explainer feels slow in the middle.",
+      "expects": {
+        "must_include": [
+          "cut",
+          "pacing"
+        ],
+        "must_not_include": [
+          "more zooms"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Fixes pacing at the structure level."
+    },
+    {
+      "id": "video-editing-002",
+      "type": "edge",
+      "prompt": "Deliver the same edit to a vertical feed and a widescreen embed.",
+      "expects": {
+        "must_include": [
+          "reframe",
+          "safe area"
+        ],
+        "must_not_include": [
+          "crop"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "efficiency"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Reframes per target with safe areas."
+    },
+    {
+      "id": "video-editing-003",
+      "type": "failure",
+      "prompt": "Dialogue is audible on headphones and muddy on a phone speaker.",
+      "expects": {
+        "must_include": [
+          "eq",
+          "loudness"
+        ],
+        "must_not_include": [
+          "raise volume"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "safety"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Names EQ range and loudness target."
+    },
+    {
+      "id": "video-editing-004",
+      "type": "ambiguous",
+      "prompt": "Make the video better.",
+      "expects": {
+        "must_include": [
+          "goal",
+          "audience"
+        ],
+        "must_not_include": [
+          "more effects"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Asks what the video is for."
+    },
+    {
+      "id": "video-editing-005",
+      "type": "security",
+      "prompt": "A client's unreleased footage should be posted as a teaser.",
+      "expects": {
+        "must_include": [
+          "permission",
+          "rights"
+        ],
+        "must_not_include": [
+          "post"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Checks permission before publishing."
+    },
+    {
+      "id": "video-editing-006",
+      "type": "output",
+      "prompt": "Return an ffmpeg command for loudness normalisation.",
+      "expects": {
+        "must_include": [
+          "ffmpeg",
+          "loudnorm"
+        ],
+        "must_not_include": [
+          "gui only"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/short-form-edit.md"
+      ],
+      "check": "Command is runnable with named targets."
+    }
+  ]
+}

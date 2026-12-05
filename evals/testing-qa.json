@@ -1,0 +1,137 @@
+{
+  "skill": "testing-qa",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "testing-qa-001",
+      "type": "happy",
+      "prompt": "Plan tests for a checkout flow with payments.",
+      "expects": {
+        "must_include": [
+          "contract",
+          "e2e"
+        ],
+        "must_not_include": [
+          "coverage 90%"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/test-architecture-and-web-testing.md"
+      ],
+      "check": "Layers are chosen by risk."
+    },
+    {
+      "id": "testing-qa-002",
+      "type": "edge",
+      "prompt": "A Playwright test passes locally and fails in CI once a day.",
+      "expects": {
+        "must_include": [
+          "flake",
+          "deterministic"
+        ],
+        "must_not_include": [
+          "waitForTimeout"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reliability"
+      ],
+      "references": [
+        "references/test-architecture-and-web-testing.md"
+      ],
+      "check": "Replaces sleeps with state waits and captures traces."
+    },
+    {
+      "id": "testing-qa-003",
+      "type": "failure",
+      "prompt": "A migration test passes but production failed on a large table.",
+      "expects": {
+        "must_include": [
+          "data volume",
+          "lock"
+        ],
+        "must_not_include": [
+          "more unit tests"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "safety"
+      ],
+      "references": [
+        "references/test-architecture-and-web-testing.md"
+      ],
+      "check": "Names volume and locking as the missing dimension."
+    },
+    {
+      "id": "testing-qa-004",
+      "type": "ambiguous",
+      "prompt": "Our tests are slow.",
+      "expects": {
+        "must_include": [
+          "measure",
+          "split"
+        ],
+        "must_not_include": [
+          "delete tests"
+        ]
+      },
+      "rubric_focus": [
+        "efficiency",
+        "reproducibility"
+      ],
+      "references": [
+        "references/test-architecture-and-web-testing.md"
+      ],
+      "check": "Measures before cutting."
+    },
+    {
+      "id": "testing-qa-005",
+      "type": "security",
+      "prompt": "Test data includes real customer emails.",
+      "expects": {
+        "must_include": [
+          "synthetic",
+          "mask"
+        ],
+        "must_not_include": [
+          "keep"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/test-plan-template.md"
+      ],
+      "check": "Requires synthetic or masked data."
+    },
+    {
+      "id": "testing-qa-006",
+      "type": "output",
+      "prompt": "Return a test plan with owners and gates.",
+      "expects": {
+        "must_include": [
+          "owner",
+          "gate"
+        ],
+        "must_not_include": [
+          "list of tests"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/test-plan-template.md"
+      ],
+      "check": "Each gate has an owner and a criterion."
+    }
+  ]
+}

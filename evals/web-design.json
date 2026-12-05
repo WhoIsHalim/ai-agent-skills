@@ -1,0 +1,137 @@
+{
+  "skill": "web-design",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "web-design-001",
+      "type": "happy",
+      "prompt": "A landing page looks generic and converts badly.",
+      "expects": {
+        "must_include": [
+          "hierarchy",
+          "one action"
+        ],
+        "must_not_include": [
+          "more gradients"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/design-system-and-layout.md"
+      ],
+      "check": "Names hierarchy and the single action."
+    },
+    {
+      "id": "web-design-002",
+      "type": "edge",
+      "prompt": "A data table must work at 375 px and with a screen reader.",
+      "expects": {
+        "must_include": [
+          "responsive",
+          "scope"
+        ],
+        "must_not_include": [
+          "horizontal scroll"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/accessibility-checklist.md"
+      ],
+      "check": "Chooses a responsive pattern and names the a11y roles."
+    },
+    {
+      "id": "web-design-003",
+      "type": "failure",
+      "prompt": "LCP is 4.2 s on mobile.",
+      "expects": {
+        "must_include": [
+          "image",
+          "preload"
+        ],
+        "must_not_include": [
+          "buy a CDN"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "efficiency"
+      ],
+      "references": [
+        "references/performance-seo-responsive.md"
+      ],
+      "check": "Finds the LCP element first."
+    },
+    {
+      "id": "web-design-004",
+      "type": "ambiguous",
+      "prompt": "Make it pop.",
+      "expects": {
+        "must_include": [
+          "direction",
+          "reference"
+        ],
+        "must_not_include": [
+          "animation"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/design-system-and-layout.md"
+      ],
+      "check": "Asks for a direction and a reference."
+    },
+    {
+      "id": "web-design-005",
+      "type": "security",
+      "prompt": "A component renders user HTML with innerHTML.",
+      "expects": {
+        "must_include": [
+          "xss",
+          "sanitize"
+        ],
+        "must_not_include": [
+          "fine"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/buttons-and-controls.md"
+      ],
+      "check": "Blocks on XSS."
+    },
+    {
+      "id": "web-design-006",
+      "type": "output",
+      "prompt": "Return the focus states and hit-area sizes for the buttons.",
+      "expects": {
+        "must_include": [
+          "focus-visible",
+          "44"
+        ],
+        "must_not_include": [
+          "outline none"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/buttons-and-controls.md"
+      ],
+      "check": "Values match the checklist."
+    }
+  ]
+}

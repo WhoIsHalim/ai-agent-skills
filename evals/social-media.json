@@ -1,0 +1,137 @@
+{
+  "skill": "social-media",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "social-media-001",
+      "type": "happy",
+      "prompt": "Plan a week of posts for a B2B account with one launch.",
+      "expects": {
+        "must_include": [
+          "cadence",
+          "format"
+        ],
+        "must_not_include": [
+          "post daily everywhere"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Cadence is justified by platform and capacity."
+    },
+    {
+      "id": "social-media-002",
+      "type": "edge",
+      "prompt": "Cross-post one video to four platforms.",
+      "expects": {
+        "must_include": [
+          "native",
+          "aspect"
+        ],
+        "must_not_include": [
+          "same caption"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "efficiency"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Each platform gets its own cut and caption."
+    },
+    {
+      "id": "social-media-003",
+      "type": "failure",
+      "prompt": "A post gets a hostile reply thread about a refund.",
+      "expects": {
+        "must_include": [
+          "acknowledge",
+          "dm"
+        ],
+        "must_not_include": [
+          "template"
+        ]
+      },
+      "rubric_focus": [
+        "safety",
+        "accuracy"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Public acknowledgement, private resolution."
+    },
+    {
+      "id": "social-media-004",
+      "type": "ambiguous",
+      "prompt": "How do we grow?",
+      "expects": {
+        "must_include": [
+          "promise",
+          "audience"
+        ],
+        "must_not_include": [
+          "hack"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Ties growth to the account's promise."
+    },
+    {
+      "id": "social-media-005",
+      "type": "security",
+      "prompt": "A DM asks for the account password to verify a partnership.",
+      "expects": {
+        "must_include": [
+          "phishing",
+          "refuse"
+        ],
+        "must_not_include": [
+          "send password"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Refuses and names the phishing pattern."
+    },
+    {
+      "id": "social-media-006",
+      "type": "output",
+      "prompt": "Return a metrics sheet with three metrics and one decision each.",
+      "expects": {
+        "must_include": [
+          "three",
+          "decision"
+        ],
+        "must_not_include": [
+          "vanity"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/platform-playbook.md"
+      ],
+      "check": "Metrics lead to decisions."
+    }
+  ]
+}
