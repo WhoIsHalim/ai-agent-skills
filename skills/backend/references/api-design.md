@@ -78,12 +78,15 @@ PUT and DELETE are idempotent by definition: design them so.
 | Token bucket | Allows bursts up to bucket size, steady refill | Most APIs |
 | Leaky bucket | Smooth output rate | Protecting downstream |
 | Concurrency limit | Cap in-flight requests | Expensive endpoints |
-Implement in Redis (atomic Lua script or `INCR` with expiry) or at the gateway. Limit by API key, user, and IP separately, with stricter limits on auth endpoints. Return 429 with `Retry-After`, and communicate limits in headers (the IETF RateLimit header fields draft defines `RateLimit` and `RateLimit-Policy`; many APIs still use `X-RateLimit-*`). Distinguish rate limits (short term) from quotas (billing period).
+Implement in Redis (atomic Lua script or `INCR` with expiry) or at the gateway. Limit by API key, user, and IP separately, with stricter limits on auth endpoints. Return 429 with `Retry-After`, and communicate limits in headers (the IETF RateLimit header fields draft defines `RateLimit` and `RateLimit-Policy`; it is still a draft, so many APIs use `X-RateLimit-*` and some send both). Distinguish rate limits (short term) from quotas (billing period).
 
 ## 10. Versioning and deprecation
 - Prefer additive evolution: new optional fields, new endpoints, tolerant readers. Clients must ignore unknown fields.
 - Breaking changes need a new version: in the URL (`/v2/`) for simple public APIs, or in a header or date-based version (`Api-Version: 2026-12-04`) for fine-grained control.
-- Deprecate with `Deprecation` and `Sunset` headers, documentation, direct notices to active users, and usage metrics per version before removal.
+- Deprecate with headers, documentation, direct notices to active users, and usage metrics per version before removal:
+  - `Deprecation` (RFC 9745) carries a structured date: `Deprecation: @1735689600`, with an optional `Link: <...>; rel="deprecation"` to the migration notes.
+  - `Sunset` (RFC 8594) carries an HTTP-date for the actual shutdown, plus `Link: <...>; rel="successor-version"` to the replacement.
+  - Both are cheap to emit and show up in client logs without anyone reading a changelog.
 - Keep a changelog and migration guide.
 
 ## 11. Security in API logic
