@@ -8,7 +8,7 @@ Per skill (skills/<name>/SKILL.md):
  4. every references/*.md is linked from SKILL.md
  5. every local markdown link resolves
  6. reference files over TOC_MIN_LINES lines have a "## Contents" list
- 7. depends_on points at skills that exist
+ 7. depends_on points at skills that exist, and the skill card README.md has all required sections
 Repo-wide:
  8. no long paragraph is repeated in two different skills
  9. every file with a month-year claim is registered in CLAIMS.md
@@ -27,6 +27,16 @@ REQUIRED = ["name", "description", "license", "version", "last_verified", "depen
 MAX_SKILL_LINES = 500
 TOC_MIN_LINES = 200
 PARAGRAPH_MIN_WORDS = 25
+CARD_SECTIONS = [
+    "## When to use",
+    "## When not to use",
+    "## Inputs you need",
+    "## Outputs to expect",
+    "## Files in this skill",
+    "## Limits",
+    "## Right and wrong",
+    "## Verification",
+]
 MONTH_YEAR = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
     r"\s+(20\d\d)\b"
@@ -115,6 +125,15 @@ for skill in skills:
     lines = body.count("\n") + 1
     if lines > MAX_SKILL_LINES:
         fail(f"{skill.name}: SKILL.md is {lines} lines, over the {MAX_SKILL_LINES} cap")
+
+    card = skill / "README.md"
+    if not card.exists():
+        fail(f"{skill.name}: README.md skill card missing")
+    else:
+        card_text = card.read_text(encoding="utf-8")
+        for heading in CARD_SECTIONS:
+            if heading not in card_text:
+                fail(f"{skill.name}: skill card has no '{heading}' section")
 
     refs = sorted((skill / "references").glob("*.md")) if (skill / "references").is_dir() else []
     for ref in refs:
