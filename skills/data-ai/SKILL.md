@@ -1,6 +1,10 @@
 ---
 name: data-ai
-description: Expert guidance for building LLM and ML features in a product: choosing between prompting, retrieval and fine-tuning, RAG architecture with hybrid search and reranking, evaluation harnesses and regression gates, cost and latency budgets, caching, streaming, guardrails and data privacy. Use when adding an AI feature, improving answer quality, or reviewing an LLM application.
+description: >-
+  Expert guidance for building LLM and ML features in a product: choosing between prompting, retrieval
+  and fine-tuning, RAG architecture with hybrid search and reranking, evaluation harnesses and
+  regression gates, cost and latency budgets, caching, streaming, guardrails and data privacy. Use
+  when adding an AI feature, improving answer quality, or reviewing an LLM application.
 ---
 
 # Data and AI features
