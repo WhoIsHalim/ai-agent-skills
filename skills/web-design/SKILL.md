@@ -5,6 +5,11 @@ description: >-
   library selection, buttons and controls, motion and interaction patterns, responsive layout,
   accessibility, performance, and SEO integration. Use when creating or reshaping a page, component,
   landing page, dashboard, or design system, or when asked to make a UI look or feel better.
+  Do NOT use for backend APIs and data models (backend), native mobile screens (mobile), or long-form editorial copy and voice (content-creation).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: []
 ---
 
 # Web design
