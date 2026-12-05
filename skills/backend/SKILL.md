@@ -58,3 +58,8 @@ Make decisions with evidence. Measure load and data size, choose the simplest de
 ## Done means
 
 Top queries explained and indexed, migrations tested on realistic data, authorization matrix tested, load test result recorded, dashboards and alerts exist for latency, errors, and saturation, runbook for the main failure modes, and API docs with examples.
+
+## Scripts
+
+- `scripts/migration_safety_check.py`: flags migrations that lock a table or break the previous binary. Run it on every migration file before the pipeline does.
+  `python3 scripts/migration_safety_check.py migrations/*.sql`
