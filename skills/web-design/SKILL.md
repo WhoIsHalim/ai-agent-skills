@@ -65,3 +65,7 @@ Use this skill to make decisions, not to restate basics. Start with the brief, p
 
 - `scripts/visual_check.mjs`: screenshots at three widths in both themes, axe violations, lab LCP and CLS, and it fails on serious or critical findings.
   `node scripts/visual_check.mjs https://example.com ./shots`
+
+## Regional reference
+
+- `references/rtl-and-arabic-typography.md`: direction as a document property, logical properties, what mirrors, Arabic typography rules, mixed Arabic and Latin, and the RTL testing pass.
