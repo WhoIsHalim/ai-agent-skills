@@ -1,6 +1,10 @@
 ---
 name: testing-qa
-description: Expert testing and QA: test strategy by layer, designing for testability, Playwright end-to-end patterns, API and contract testing, database and migration tests, performance testing, flaky test triage, mutation testing, exploratory testing, and release gates. Use when planning tests, adding coverage, debugging failures, or fixing flaky suites.
+description: >-
+  Expert testing and QA: test strategy by layer, designing for testability, Playwright end-to-end
+  patterns, API and contract testing, database and migration tests, performance testing, flaky test
+  triage, mutation testing, exploratory testing, and release gates. Use when planning tests, adding
+  coverage, debugging failures, or fixing flaky suites.
 ---
 
 # Testing and QA
