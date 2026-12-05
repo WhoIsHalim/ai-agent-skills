@@ -5,6 +5,11 @@ description: >-
   patterns, API and contract testing, database and migration tests, performance testing, flaky test
   triage, mutation testing, exploratory testing, and release gates. Use when planning tests, adding
   coverage, debugging failures, or fixing flaky suites.
+  Do NOT use for fixing the product defect itself, threat modelling and exploit review (cybersecurity), or infrastructure capacity planning (devops).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [backend]
 ---
 
 # Testing and QA
