@@ -46,7 +46,7 @@ Habits:
 - Cross-browser projects: Chromium, Firefox, WebKit, plus mobile emulation.
 - Accessibility checks in the same run with `@axe-core/playwright`, then fix findings (automated tools catch only part of issues).
 - Start the app for tests with the `webServer` option or a helper script, and wait for its port.
-- Shard long suites across CI workers.
+- Shard long suites across CI workers with `--shard=x/y`. With `fullyParallel: true` Playwright balances individual tests across shards; without it, whole files are assigned, so one large spec file can leave a shard nearly empty.
 
 ## 4. API and contract testing
 - Test endpoints with the real framework test client against a real database. Cover happy path, validation, authorization matrix (each role by each endpoint, plus other-tenant object access), idempotency replays, pagination boundaries, and rate limit responses.
