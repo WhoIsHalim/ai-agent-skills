@@ -5,6 +5,11 @@ description: >-
   captions and typography, audio levels and mixing, colour and export settings, platform-specific
   deliverables, and an assembly and review workflow. Use when cutting a video, planning an edit,
   fixing a video that feels slow or amateur, or preparing deliverables for several platforms.
+  Do NOT use for writing the script or caption copy (content-creation), posting cadence and community replies (social-media), or animated web interfaces (web-design).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [content-creation]
 ---
 
 # Video editing
