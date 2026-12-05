@@ -14,7 +14,8 @@ The job is a boring deploy and a fast, honest recovery. Everything here serves t
 3. **Make the deploy reversible before making it fast.** Know the rollback command, and whether the migration allows it.
 4. **Containerise deliberately** (`references/containers-and-kubernetes.md`): small image, non-root, health checks, resource requests and limits, graceful shutdown.
 5. **Instrument the four signals** (latency, traffic, errors, saturation) and alert on symptoms users feel, not on CPU.
-6. **Practise the failure.** Run a rollback in staging, kill a pod, exhaust a connection pool. An untested runbook is a guess.
+6. **Run it like an on-call team** (`references/incident-and-oncall.md`): SLOs, error budgets, alerts that mean something, incident roles, blameless reviews.
+7. **Practise the failure.** Run a rollback in staging, kill a pod, exhaust a connection pool. An untested runbook is a guess.
 
 ## Deploy strategies
 
