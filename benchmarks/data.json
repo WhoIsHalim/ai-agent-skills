@@ -1,0 +1,91 @@
+{
+  "fetched_at": "2026-12-05",
+  "method": "GitHub REST API for repository metadata and directory listings, raw.githubusercontent.com for file contents. Every value below was read on the date above; anything not read is recorded as null, not guessed.",
+  "repos": [
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars": 204703,
+      "forks": 23997,
+      "pushed_at": "2026-12-04",
+      "size_kb": 6003,
+      "archived": false,
+      "skill_folders": 19,
+      "skill_folders_source": "https://api.github.com/repos/anthropics/skills/contents/skills",
+      "scripts_inside_skill": true,
+      "scripts_evidence": "skills/docx contains SKILL.md, scripts/, LICENSE.txt",
+      "eval_tooling_inside_skill": true,
+      "eval_evidence": "skills/skill-creator contains eval-viewer/, agents/, assets/, references/, scripts/",
+      "frontmatter_fields": [
+        "name",
+        "description",
+        "license"
+      ],
+      "frontmatter_evidence": "skills/docx/SKILL.md on 2026-12-05",
+      "repo_level_eval_suite": null,
+      "plugin_manifest": null,
+      "notes": "The reference implementation for the format, and it ships per-skill scripts and an eval viewer."
+    },
+    {
+      "repo": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "stars": 29331,
+      "forks": 2091,
+      "pushed_at": "2026-10-28",
+      "size_kb": 2525,
+      "archived": false,
+      "skill_folders": 39,
+      "skill_folders_source": "https://api.github.com/repos/openai/skills/contents/skills/.curated returns 39 folders, plus .system",
+      "scripts_inside_skill": null,
+      "eval_tooling_inside_skill": null,
+      "frontmatter_fields": null,
+      "repo_level_eval_suite": null,
+      "plugin_manifest": null,
+      "notes": "Catalog repo for Codex, marked deprecated by its own README. Successor is openai/plugins.",
+      "scripts_evidence": "skills/.curated/cli-creator contains LICENSE.txt, SKILL.md, agents/, references/ and no scripts/; not inspected across the catalog",
+      "deprecated": true,
+      "deprecated_source": "README.md on 2026-12-05: repository marked deprecated in favour of openai/plugins"
+    },
+    {
+      "repo": "WhoIsHalim/ai-agent-skills",
+      "url": "https://github.com/WhoIsHalim/ai-agent-skills",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-12-05",
+      "size_kb": null,
+      "archived": false,
+      "skill_folders": 11,
+      "scripts_inside_skill": true,
+      "eval_tooling_inside_skill": false,
+      "eval_evidence": "evals/ is repo level: one file per skill, six cases each, runner in evals/run.py",
+      "frontmatter_fields": [
+        "name",
+        "description",
+        "license",
+        "version",
+        "last_verified",
+        "depends_on"
+      ],
+      "repo_level_eval_suite": true,
+      "plugin_manifest": false,
+      "notes": "This repo, measured from the tree rather than from memory."
+    },
+    {
+      "repo": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "stars": 8575,
+      "forks": null,
+      "pushed_at": "2026-11-18",
+      "size_kb": null,
+      "archived": false,
+      "skill_folders": null,
+      "skill_folders_source": "not read",
+      "scripts_inside_skill": null,
+      "eval_tooling_inside_skill": null,
+      "frontmatter_fields": null,
+      "repo_level_eval_suite": null,
+      "plugin_manifest": null,
+      "notes": "The successor the deprecated skills repo points to. Metadata read from the API; structure not inspected yet."
+    }
+  ]
+}
