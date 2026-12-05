@@ -62,3 +62,8 @@ Most AI features fail for boring reasons: the retrieval was wrong, nobody measur
 - Every answer that makes a factual claim cites a source, or the UI says it is unverified.
 - A named fallback for model failure, rate limits and timeouts.
 - A data flow diagram showing what leaves your system, where it is stored, and how it is deleted.
+
+## Scripts
+
+- `scripts/retrieval_eval.py`: recall@k, precision@k and MRR over a judged case set, with a failure exit below your threshold. Use it before blaming the model.
+  `python3 scripts/retrieval_eval.py cases.json --k 10 --min-recall 0.85`
