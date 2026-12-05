@@ -1,6 +1,10 @@
 ---
 name: video-editing
-description: Expert guidance for editing short-form and long-form video: story structure and pacing, cut rhythm, captions and typography, audio levels and mixing, colour and export settings, platform-specific deliverables, and an assembly and review workflow. Use when cutting a video, planning an edit, fixing a video that feels slow or amateur, or preparing deliverables for several platforms.
+description: >-
+  Expert guidance for editing short-form and long-form video: story structure and pacing, cut rhythm,
+  captions and typography, audio levels and mixing, colour and export settings, platform-specific
+  deliverables, and an assembly and review workflow. Use when cutting a video, planning an edit,
+  fixing a video that feels slow or amateur, or preparing deliverables for several platforms.
 ---
 
 # Video editing
