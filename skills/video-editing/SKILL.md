@@ -27,7 +27,7 @@ Editing is rhythm and clarity. Everything else, codec, LUT, transition, is in se
 
 ## Rules that survive every style
 
-- **The first frame is the thumbnail and the hook at once.** No logos, no "in this video", no slow fade in.
+- **The first frame is the thumbnail and the hook at once.** No logos, no "in this video", no slow fade in. Writing the hook is `content-creation`'s job; cutting to it is this skill's.
 - **Cut on motion or on a word.** Dead air between beats reads as a mistake.
 - **One idea per beat, one visual change per idea.** Pacing comes from the script, not from the transition.
 - **Captions are mandatory.** Sized for a phone, high contrast, one or two lines, and positioned clear of the platform's own UI.
