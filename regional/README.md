@@ -29,7 +29,9 @@ Status legend: **verified** means the core legal facts are read from official so
 |---|---|---|---|
 | Gulf | United Arab Emirates | skeleton | `uae/data-protection-and-payments.md` |
 | Gulf | Saudi Arabia | verified (law dates and regulator) | `saudi/data-protection-and-payments.md` |
-| Gulf | Qatar, Bahrain, Kuwait, Oman | to do | |
+| Gulf | Qatar | verified (law identity and regulator), dates open | `qatar/data-protection-and-payments.md` |
+| Gulf | Bahrain | verified (law identity, signing date, commencement rule) | `bahrain/data-protection-and-payments.md` |
+| Gulf | Kuwait, Oman | to do | |
 | Levant and Iraq | Jordan, Lebanon, Iraq, Syria, Palestine | to do | |
 | North Africa | Egypt | draft, law-firm sourced | `skills/backend/references/egypt-payments-and-data-protection.md` |
 | North Africa | Morocco, Algeria, Tunisia, Libya, Sudan | to do | |
