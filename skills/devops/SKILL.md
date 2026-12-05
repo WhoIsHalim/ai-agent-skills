@@ -6,6 +6,11 @@ description: >-
   Kubernetes, infrastructure as code, secrets, observability, on-call and cost. Use when setting up or
   fixing a pipeline, containerising a service, deploying to cloud or Kubernetes, or making a system
   operable.
+  Do NOT use for application code and API design (backend), the service's own test strategy (testing-qa), or interface design (web-design).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [backend]
 ---
 
 # DevOps
