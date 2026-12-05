@@ -1,0 +1,48 @@
+{
+  "account": "example-b2b",
+  "promise": "practical reliability notes for people who run production services",
+  "posts": [
+    {
+      "date": "2026-12-07",
+      "platform": "linkedin",
+      "format": "text",
+      "hook": "Our p99 dropped 40% and the fix was one line nobody wanted to write.",
+      "caption": "We had been tuning the pool size for a month. The actual problem was a retry without jitter, which turned a 2% timeout rate into a thundering herd every 30 seconds. Adding jitter and a cap fixed the tail latency in a day. The lesson is not 'add jitter'. It is that a retry policy is a load amplifier and deserves the same review as the query plan.",
+      "cta": "What retry policy do you run in production?",
+      "metric": "link clicks",
+      "sources": ["internal incident review 2026-11-18"]
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "x",
+      "format": "text",
+      "hook": "A migration that takes a lock is a deploy that takes the site down.",
+      "caption": "Expand, dual write, backfill, switch reads, drop the old path. Five steps, one release apart. The one-line ALTER is the version that pages you at 3am.",
+      "cta": "Full checklist in the repo",
+      "metric": "profile visits",
+      "sources": ["postgres documentation on lock levels"]
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "tiktok",
+      "format": "video",
+      "hook": "This dashboard is lying to you.",
+      "first_frame": "A dashboard with a green 99.9% uptime tile, one metric highlighted",
+      "caption": "99.9% sounds fine until you multiply it by your request volume. On 3 million requests a day that is 3000 failed requests, every day, and the tile stays green because it averages over the month.",
+      "cta": "Follow for the error-budget version",
+      "metric": "average watch time",
+      "sources": ["SLO arithmetic: 99.9% of 28 days is 40 minutes"]
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "instagram",
+      "format": "carousel",
+      "hook": "Four things we check before any deploy on a Friday.",
+      "first_frame": "A four-panel checklist, first panel lit",
+      "caption": "1. The rollback was run in staging this week. 2. The migration is backwards compatible. 3. One person is on call who did not write the change. 4. The alert that would catch this failure exists and reaches a phone. If any of the four is missing, the deploy waits until Monday.",
+      "cta": "Save this for your next release",
+      "metric": "saves",
+      "sources": []
+    }
+  ]
+}
