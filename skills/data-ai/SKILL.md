@@ -5,6 +5,11 @@ description: >-
   and fine-tuning, RAG architecture with hybrid search and reranking, evaluation harnesses and
   regression gates, cost and latency budgets, caching, streaming, guardrails and data privacy. Use
   when adding an AI feature, improving answer quality, or reviewing an LLM application.
+  Do NOT use for dashboards and BI over warehouse data, application code and data models (backend), or social content writing (content-creation).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [backend]
 ---
 
 # Data and AI features
