@@ -35,6 +35,10 @@ Every skill has runnable code next to it in [`examples/`](examples), so the guid
 
 Five of the six use only the Python standard library or a plain browser. Nothing needs an install to try.
 
+## Library catalog
+
+[`catalog/libraries.md`](catalog/libraries.md) maps each job in a category to the libraries that do it, with a "choose when" column. Backend, observability, front end, mobile, devops, data and AI, content and video.
+
 ## Roadmap
 
 docs-writing, research, product-management, seo-marketing.
@@ -50,6 +54,7 @@ skills/<name>/
   SKILL.md            instructions with name and description front matter
   references/         checklists, examples, longer detail
 examples/<name>/      runnable code that shows the decisions in that skill
+catalog/              library choices by job, across every category
 ```
 
 ## Contributing

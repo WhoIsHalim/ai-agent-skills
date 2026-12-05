@@ -15,6 +15,7 @@ These skills are original writing. Each was composed by studying several public 
 | data-ai | Retrieval and evaluation practice (hybrid search, reciprocal rank fusion, LLM-as-judge rubrics), provider documentation on prompt caching and batching | Retrieval architecture, eval design, cost and latency budgets |
 | video-editing | Platform creator guidance on aspect ratios and safe areas, editing and audio practice (loudness targets for streaming), encoder documentation | Beat structure, cut rhythm, caption rules, mix levels, export settings |
 | social-media | Platform help centres and creator guidance, community management practice | Format selection, cadence, cross-posting rules, moderation, measurement |
+| catalog/libraries.md | pganalyze (PgCat vs pgbouncer), Instacart engineering (PgCat adoption), PgDog comparison, 2026 Python task-queue comparisons, Grafana `otel-lgtm` documentation, 2026 load-testing comparisons, DevSecOps scanning write-ups on Semgrep, Bandit and Trivy | Library choices and their trade-offs per job |
 
 Licenses: each source keeps its own license (for example, web.dev and Google Search Central text is published under Creative Commons, W3C documents under the W3C document license, MDN text under CC BY-SA). Because the text here is rewritten, those licenses do not transfer, but the ideas and numbers belong to their authors, so they are credited above. If you spot a missing credit or an error, open an issue.
 
