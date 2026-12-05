@@ -1,6 +1,10 @@
 ---
 name: backend
-description: Expert guidance for backend systems: API design and logic, database schema design for large projects, indexing, migrations, scaling and caching, authentication and sessions, reliability, observability, deployment, and building tool servers for AI agents. Use when designing, building, or reviewing server-side code, APIs, data models, background jobs, or integrations.
+description: >-
+  Expert guidance for backend systems: API design and logic, database schema design for large
+  projects, indexing, migrations, scaling and caching, authentication and sessions, reliability,
+  observability, deployment, and building tool servers for AI agents. Use when designing, building, or
+  reviewing server-side code, APIs, data models, background jobs, or integrations.
 ---
 
 # Backend engineering
