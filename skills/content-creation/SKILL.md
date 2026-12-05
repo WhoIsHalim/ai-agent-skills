@@ -39,3 +39,7 @@ Content succeeds when it gives a specific person something they want in the firs
 
 - `references/advanced-content-systems.md`: retention scripting, sourcing workflow, voice and Egyptian Arabic notes, platform mechanics, measurement loop, series, production checklist, article and newsletter craft.
 - `references/format-playbook.md`: lengths and structures by format, hook patterns, calendar template.
+
+## Regional reference
+
+- `references/arabic-dialect-and-voice.md`: choosing the register per format, Egyptian Arabic markers, what breaks credibility, and how to capture a voice from real samples.
