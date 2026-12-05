@@ -1,0 +1,41 @@
+name: examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unit and contract tests
+        working-directory: examples/testing-qa
+        run: python3 -m unittest discover -v
+
+      - name: Review triage runs on the sample diff
+        run: python3 examples/code-review/review-lint.py --file examples/code-review/sample.diff
+
+      - name: Secret scan stays clean
+        run: python3 examples/cybersecurity/secrets_scan.py .
+
+      - name: Voiceover timing runs on the sample script
+        run: python3 examples/content-creation/script_timing.py examples/content-creation/sample-script.txt --wpm 150 --target 30
+
+      - name: Reference API answers its contract
+        run: |
+          python3 examples/backend/server.py --port 8077 &
+          sleep 2
+          curl -sf localhost:8077/v1/orders -H 'X-Api-Key: ci' > /dev/null
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X PATCH localhost:8077/v1/orders/ord_000001 -d '{}')
+          test "$code" = "404"
+          curl -sf -X POST localhost:8077/v1/orders -H 'Idempotency-Key: ci-1' \
+            -d '{"customer":"CI","amount_cents":100,"currency":"EGP"}' > /dev/null
+          curl -sf -X POST localhost:8077/v1/orders -H 'Idempotency-Key: ci-1' \
+            -d '{"customer":"CI","amount_cents":100,"currency":"EGP"}' > /dev/null
+          kill $(pgrep -f 'server.py --port 8077') || true
