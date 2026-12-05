@@ -48,3 +48,8 @@ Title, severity with reasoning, affected component and version, reproduction ste
 - Run scans or exploits against systems without written authorization.
 - Store or paste real secrets in reports or tickets.
 - Invent your own cryptography or hide weak controls behind obscurity.
+
+## Scripts
+
+- `scripts/semgrep-rules.yml`: rules for injection sinks, unsafe execution, untrusted deserialization, hardcoded secrets and model output reaching a shell or a query. Each finding names the fix.
+  `semgrep --config scripts/semgrep-rules.yml --error`
