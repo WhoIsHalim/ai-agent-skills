@@ -1,6 +1,10 @@
 ---
 name: web-design
-description: Expert guidance for designing and building web interfaces: design direction, component and animation library selection, buttons and controls, motion and interaction patterns, responsive layout, accessibility, performance, and SEO integration. Use when creating or reshaping a page, component, landing page, dashboard, or design system, or when asked to make a UI look or feel better.
+description: >-
+  Expert guidance for designing and building web interfaces: design direction, component and animation
+  library selection, buttons and controls, motion and interaction patterns, responsive layout,
+  accessibility, performance, and SEO integration. Use when creating or reshaping a page, component,
+  landing page, dashboard, or design system, or when asked to make a UI look or feel better.
 ---
 
 # Web design
