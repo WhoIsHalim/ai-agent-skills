@@ -5,6 +5,11 @@ description: >-
   retention-driven scripting, source verification, voice and dialect, platform mechanics, measurement
   loops, series and repurposing, and production checklists. Use when asked for captions, scripts,
   hooks, content calendars, fact-checked news posts, or to repurpose one idea across formats.
+  Do NOT use for running an account's calendar, replies or moderation (social-media), cutting and exporting footage (video-editing), or building the landing page the content points to (web-design).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: []
 ---
 
 # Content creation
