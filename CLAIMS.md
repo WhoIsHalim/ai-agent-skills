@@ -1,0 +1,31 @@
+# Claims register
+
+Every number, version, price, limit or "current state" statement in this repo that can go stale belongs here with its source and a re-check date. The register is what keeps the repo honest a year after it was written: a claim without a row is a claim nobody maintains.
+
+## How it works
+
+- A claim gets a row when it is written, not when someone remembers.
+- `scripts/check_skills.py` fails if a reference file contains a month-year statement and its path is not registered here.
+- `scripts/check_claims.py` fails when a re-check date passes, and with `--urls` it also reports sources that no longer answer.
+- Refresh a row by re-reading the source, updating `Checked` and `Re-check by`, and bumping the skill's `last_verified` in its frontmatter.
+
+## Register
+
+| Claim | Where | Source | Checked | Re-check by | Status |
+|---|---|---|---|---|---|
+| Component, UI and animation library status and release dates, including the "newly available" notes | `skills/web-design/references/component-and-ui-libraries.md` | Each project's own site and npm page, linked inline in the file | 2026-12-05 | 2027-03-05 | current at write time, volatile |
+| OWASP Top 10:2025 categories, including A03 supply chain and A10 exceptional conditions | `skills/cybersecurity/references/` | owasp.org Top 10 project | 2026-12-05 | 2027-06-05 | current at write time |
+| Password hashing parameters: Argon2id 19 MiB, t=2, p=1; PBKDF2-HMAC-SHA256 600,000 | `skills/backend/references/` | OWASP Password Storage Cheat Sheet | 2026-12-05 | 2027-06-05 | current at write time |
+| Core Web Vitals thresholds: LCP 2.5 s, INP 200 ms, CLS 0.1 | `skills/web-design/references/` | web.dev vitals documentation | 2026-12-05 | 2027-06-05 | current at write time |
+| WCAG 2.5.8 target size 24 px, 2.5.5 enhanced 44 px | `skills/web-design/references/` | W3C WCAG 2.2 | 2026-12-05 | 2027-06-05 | current at write time |
+| Problem details format RFC 9457, which replaced RFC 7807 | `skills/backend/references/api-design.md` | IETF RFC 9457 | 2026-12-05 | 2028-12-05 | stable standard |
+| Connection pooler comparison: PgBouncer, PgCat, PgDog | `skills/backend/references/database-at-scale.md` | Each project's documentation and published engineering write-ups | 2026-12-05 | 2027-06-05 | current at write time, volatile |
+| Python task queue comparison: Celery, Dramatiq, RQ, arq, Taskiq | `skills/backend/references/` | Each project's documentation | 2026-12-05 | 2027-06-05 | current at write time, volatile |
+| Load testing tool comparison: k6, Vegeta, Locust, Gatling | `skills/testing-qa/references/` | Each project's documentation | 2026-12-05 | 2027-06-05 | current at write time, volatile |
+| Scanning tool choices: Semgrep, Bandit, Trivy and pipeline wiring | `skills/cybersecurity/references/` | Each project's documentation | 2026-12-05 | 2027-06-05 | current at write time, volatile |
+| Mobile store review and release mechanics, framework version support | `skills/mobile/references/` | Apple App Store Review Guidelines and Google Play policy pages | 2026-12-05 | 2027-03-05 | current at write time, volatile |
+| Model pricing, context limits and provider feature parity | `skills/data-ai/references/` | Each provider's pricing and model documentation | 2026-12-05 | 2027-03-05 | current at write time, very volatile |
+
+## Retired claims
+
+Rows move here when a claim is dropped from the repo. Keeping them stops the same stale fact from being reintroduced later.

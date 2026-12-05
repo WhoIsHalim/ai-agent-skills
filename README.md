@@ -2,7 +2,7 @@
 
 A curated library of skills for AI coding and writing agents. Each skill is a folder with a `SKILL.md` (instructions an agent loads when the task matches) plus reference files with checklists and examples.
 
-The skills are written from scratch. Each one combines what several public sources agree on, adds what a single source leaves out (for example, performance and search basics next to visual design), and cross-checks the facts. See [CREDITS.md](CREDITS.md).
+The skills are written from scratch. Each one combines what several public sources agree on, adds what a single source leaves out (for example, performance and search basics next to visual design), and cross-checks the facts against their sources. Where a skill was written from practice without re-reading the source that day, [CREDITS.md](CREDITS.md) says so.
 
 ## Skills
 
@@ -22,7 +22,7 @@ The skills are written from scratch. Each one combines what several public sourc
 
 ## Examples
 
-Every skill has runnable code next to it in [`examples/`](examples), so the guidance can be checked instead of believed.
+Six of the eleven skills ship runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: backend, code-review, content-creation, cybersecurity, testing-qa, web-design. The other five are reference-only for now, and the README says so on purpose.
 
 | Example | Runs with |
 |---|---|
