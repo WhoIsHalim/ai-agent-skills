@@ -1,0 +1,101 @@
+# Rules for the classes that keep appearing in reviews: injection sinks, unsafe
+# execution, hardcoded secrets, and the agent-specific mistake of trusting model
+# output. Run in CI:
+#
+#   semgrep --config skills/cybersecurity/scripts/semgrep-rules.yml --error
+#
+# Each rule names the fix, because a finding without a next action gets ignored.
+rules:
+  - id: py-sql-string-built
+    languages: [python]
+    severity: ERROR
+    message: >-
+      SQL built by string formatting. Use a parameterized query; the driver escapes
+      values only when it binds them.
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute(f"...", ...)
+          - pattern: $CUR.execute("..." % ..., ...)
+          - pattern: $CUR.execute("..." + $X, ...)
+          - pattern: $CUR.execute("...".format(...), ...)
+    metadata:
+      category: security
+      cwe: "CWE-89: SQL Injection"
+
+  - id: py-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >-
+      shell=True runs the string through a shell. Pass an argument list, and never
+      interpolate user input into a command.
+    pattern: subprocess.$F(..., shell=True, ...)
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+
+  - id: py-pickle-loads-untrusted
+    languages: [python]
+    severity: ERROR
+    message: >-
+      pickle deserialization executes code. Use JSON, or sign the payload and verify
+      before loading.
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load($X)
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+
+  - id: py-eval-input
+    languages: [python]
+    severity: ERROR
+    message: >-
+      eval on non-literal input is remote code execution. Parse the value instead
+      (json.loads, int(), a mapping of allowed names).
+    patterns:
+      - pattern: eval($X)
+      - pattern-not: eval("...")
+
+  - id: hardcoded-secret-assignment
+    languages: [python, javascript, typescript, go]
+    severity: WARNING
+    message: >-
+      A credential in source is a credential in git history forever. Move it to the
+      environment or a secret manager and rotate it.
+    patterns:
+      - pattern-either:
+          - pattern: $KEY = "..."
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(api[_-]?key|secret|password|token|private[_-]?key).*
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+
+  - id: js-innerhtml-user-input
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Assigning to innerHTML renders markup. Use textContent, or sanitize with
+      DOMPurify when the markup is genuinely needed.
+    pattern-either:
+      - pattern: $EL.innerHTML = $X
+      - pattern: $EL.insertAdjacentHTML(..., $X)
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+
+  - id: llm-output-into-shell-or-sql
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Model output reaching a shell or a query is prompt injection with a database
+      connection. Constrain the output to an allowlist of operations, and authorize
+      every tool call as the user who made it.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F(..., $LLM, ...)
+          - pattern: os.system($LLM)
+          - pattern: $CUR.execute($LLM, ...)
+      - pattern-inside: |
+          $LLM = $CLIENT.$METHOD(...)
+    metadata:
+      category: ai-security
+      note: The control is architectural; this rule only catches the obvious wiring.
