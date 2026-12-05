@@ -5,6 +5,11 @@ description: >-
   posting cadence, cross-posting without looking duplicated, community replies and moderation, crisis
   response, and measurement that means something. Use when planning a posting schedule, writing
   captions, deciding what to post where, or reviewing how an account is performing.
+  Do NOT use for long-form articles and newsletters (content-creation), video cutting and export settings (video-editing), or the destination page a post links to (web-design).
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: [content-creation]
 ---
 
 # Social media
