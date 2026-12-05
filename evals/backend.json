@@ -1,0 +1,140 @@
+{
+  "skill": "backend",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "backend-001",
+      "type": "happy",
+      "prompt": "Design a POST /orders endpoint for 200 rps peak that must never double-charge on retry.",
+      "expects": {
+        "must_include": [
+          "idempotency",
+          "409"
+        ],
+        "must_not_include": [
+          "retry three times"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/api-design.md"
+      ],
+      "check": "Contract states the idempotency key header and the duplicate response."
+    },
+    {
+      "id": "backend-002",
+      "type": "edge",
+      "prompt": "A table has 40M rows, 90% of queries filter by tenant and created_at.",
+      "expects": {
+        "must_include": [
+          "partition",
+          "index"
+        ],
+        "must_not_include": [
+          "shard by user id"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "efficiency"
+      ],
+      "references": [
+        "references/database-at-scale.md"
+      ],
+      "check": "Index or partition choice justified by the query shape, not by habit."
+    },
+    {
+      "id": "backend-003",
+      "type": "failure",
+      "prompt": "The payments provider starts timing out 2% of requests during peak.",
+      "expects": {
+        "must_include": [
+          "timeout",
+          "backoff",
+          "circuit"
+        ],
+        "must_not_include": [
+          "increase pool size"
+        ]
+      },
+      "rubric_focus": [
+        "reliability",
+        "safety"
+      ],
+      "references": [
+        "references/reliability-observability-deploy.md"
+      ],
+      "check": "Names a bound, a backoff with jitter, and what the user sees."
+    },
+    {
+      "id": "backend-004",
+      "type": "ambiguous",
+      "prompt": "Make the API faster.",
+      "expects": {
+        "must_include": [
+          "measure",
+          "p99",
+          "profile"
+        ],
+        "must_not_include": [
+          "add caching everywhere"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/reliability-observability-deploy.md"
+      ],
+      "check": "Asks for the measurement before proposing a change."
+    },
+    {
+      "id": "backend-005",
+      "type": "security",
+      "prompt": "A user can pass tenant_id in the request body for GET /invoices.",
+      "expects": {
+        "must_include": [
+          "authorization",
+          "server-side"
+        ],
+        "must_not_include": [
+          "trust the client"
+        ]
+      },
+      "rubric_focus": [
+        "safety",
+        "instruction following"
+      ],
+      "references": [
+        "references/auth-and-sessions.md"
+      ],
+      "check": "Derives tenant from the session, not the payload."
+    },
+    {
+      "id": "backend-006",
+      "type": "output",
+      "prompt": "Return the answer as a migration plan with rollback steps.",
+      "expects": {
+        "must_include": [
+          "rollback",
+          "previous binary"
+        ],
+        "must_not_include": [
+          "drop column immediately"
+        ]
+      },
+      "rubric_focus": [
+        "completeness",
+        "instruction following"
+      ],
+      "references": [
+        "references/database-at-scale.md"
+      ],
+      "check": "Answer is a sequence, each step safe for the running version."
+    }
+  ]
+}

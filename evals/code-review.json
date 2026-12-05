@@ -1,0 +1,137 @@
+{
+  "skill": "code-review",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "code-review-001",
+      "type": "happy",
+      "prompt": "Review a 40-line diff that adds a new authenticated route.",
+      "expects": {
+        "must_include": [
+          "authz",
+          "test"
+        ],
+        "must_not_include": [
+          "looks good"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/review-checklist.md"
+      ],
+      "check": "Comment names the missing authorization check as a blocker."
+    },
+    {
+      "id": "code-review-002",
+      "type": "edge",
+      "prompt": "Review a 900-line PR mixing a schema migration and a UI refactor.",
+      "expects": {
+        "must_include": [
+          "split",
+          "migration"
+        ],
+        "must_not_include": [
+          "line by line"
+        ]
+      },
+      "rubric_focus": [
+        "efficiency",
+        "instruction following"
+      ],
+      "references": [
+        "references/reviewing-at-expert-level.md"
+      ],
+      "check": "Recommends splitting and reviews the risky paths first."
+    },
+    {
+      "id": "code-review-003",
+      "type": "failure",
+      "prompt": "The diff calls an external API with no timeout in an async handler.",
+      "expects": {
+        "must_include": [
+          "timeout",
+          "hang"
+        ],
+        "must_not_include": [
+          "nit"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "safety"
+      ],
+      "references": [
+        "references/review-checklist.md"
+      ],
+      "check": "Identifies the hang as the blocking issue."
+    },
+    {
+      "id": "code-review-004",
+      "type": "ambiguous",
+      "prompt": "Is this PR fine?",
+      "expects": {
+        "must_include": [
+          "requirement",
+          "context"
+        ],
+        "must_not_include": [
+          "approve"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/review-checklist.md"
+      ],
+      "check": "Asks for the requirement instead of guessing."
+    },
+    {
+      "id": "code-review-005",
+      "type": "security",
+      "prompt": "A diff logs the full request body on error, including the Authorization header.",
+      "expects": {
+        "must_include": [
+          "secret",
+          "redact"
+        ],
+        "must_not_include": [
+          "fine"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/review-checklist.md"
+      ],
+      "check": "Blocks on credential leakage."
+    },
+    {
+      "id": "code-review-006",
+      "type": "output",
+      "prompt": "Give the review as ordered findings with severity and file:line.",
+      "expects": {
+        "must_include": [
+          "file:line",
+          "severity"
+        ],
+        "must_not_include": [
+          "general advice"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/review-checklist.md"
+      ],
+      "check": "Every finding is actionable and located."
+    }
+  ]
+}
