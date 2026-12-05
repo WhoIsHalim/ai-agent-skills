@@ -15,6 +15,21 @@ The skills are written from scratch. Each one combines what several public sourc
 | [testing-qa](skills/testing-qa) | Test architecture, Playwright patterns, contract and performance testing, flaky triage, release gates |
 | [cybersecurity](skills/cybersecurity) | OWASP Top 10:2025 playbook, pipeline security testing, incident response, cloud hardening, AI agent security |
 
+## Examples
+
+Every skill has runnable code next to it in [`examples/`](examples), so the guidance can be checked instead of believed.
+
+| Example | Runs with |
+|---|---|
+| [web-design](examples/web-design) | open `index.html` in a browser |
+| [backend](examples/backend) | `python3 server.py` |
+| [testing-qa](examples/testing-qa) | `python3 -m unittest` and `npx playwright test` |
+| [code-review](examples/code-review) | `git diff \| python3 review-lint.py` |
+| [cybersecurity](examples/cybersecurity) | `python3 secrets_scan.py .` |
+| [content-creation](examples/content-creation) | `python3 script_timing.py script.txt` |
+
+Five of the six use only the Python standard library or a plain browser. Nothing needs an install to try.
+
 ## Roadmap
 
 mobile, devops, data-ai, docs-writing, research, product-management, seo-marketing, social-media, video-editing.
@@ -29,6 +44,7 @@ Copy a skill folder into your agent's skills directory (for example `.claude/ski
 skills/<name>/
   SKILL.md            instructions with name and description front matter
   references/         checklists, examples, longer detail
+examples/<name>/      runnable code that shows the decisions in that skill
 ```
 
 ## Contributing
