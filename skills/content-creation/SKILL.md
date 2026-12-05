@@ -1,6 +1,10 @@
 ---
 name: content-creation
-description: Expert content production for social video, stories, posts, articles, and newsletters: retention-driven scripting, source verification, voice and dialect, platform mechanics, measurement loops, series and repurposing, and production checklists. Use when asked for captions, scripts, hooks, content calendars, fact-checked news posts, or to repurpose one idea across formats.
+description: >-
+  Expert content production for social video, stories, posts, articles, and newsletters:
+  retention-driven scripting, source verification, voice and dialect, platform mechanics, measurement
+  loops, series and repurposing, and production checklists. Use when asked for captions, scripts,
+  hooks, content calendars, fact-checked news posts, or to repurpose one idea across formats.
 ---
 
 # Content creation
