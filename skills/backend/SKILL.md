@@ -63,3 +63,7 @@ Top queries explained and indexed, migrations tested on realistic data, authoriz
 
 - `scripts/migration_safety_check.py`: flags migrations that lock a table or break the previous binary. Run it on every migration file before the pipeline does.
   `python3 scripts/migration_safety_check.py migrations/*.sql`
+
+## Regional reference
+
+- `references/egypt-payments-and-data-protection.md`: PDPL 151/2020 with its 2025 executive regulations, what that means in code, and the local payment rails (InstaPay, Paymob, Fawry) with the integration rules that survive any provider.
