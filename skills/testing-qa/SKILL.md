@@ -49,3 +49,8 @@ Aim for fast, trustworthy feedback that catches the bugs you actually have. Choo
 - `references/test-architecture-and-web-testing.md`: layers, testability, Playwright, API and contract tests, database and migration tests, performance, flaky triage, mutation testing, exploratory, release gates.
 - `references/test-plan-template.md`: plan skeleton.
 - `references/edge-case-catalog.md`: inputs that commonly break software.
+
+## Scripts
+
+- `scripts/flake_report.py`: ranks the tests that flip between runs, from JUnit XML or Playwright JSON.
+  `python3 scripts/flake_report.py test-results/*.json`
