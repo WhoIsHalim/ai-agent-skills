@@ -3,9 +3,14 @@ name: cybersecurity
 description: >-
   Defensive security for applications, cloud, and AI systems: threat modeling, OWASP Top 10:2025
   review, secure coding patterns, supply chain controls, pipeline security testing, hardening,
-  incident response, and securing LLM agents against prompt injection. Use for security reviews,
-  fixing vulnerabilities, designing secure systems, or preparing for incidents. Only for systems you
+  incident response, and securing LLM agents against prompt injection. Use when reviewing
+  security, fixing a vulnerability, designing a secure system, or preparing for an incident. Only for systems you
   own or are authorized to assess.
+  Do NOT use for testing systems you do not own or lack written authorization to assess, maintainability and style review (code-review), or compliance paperwork with no engineering decision in it.
+license: MIT
+version: 0.1.0
+last_verified: 2026-12-05
+depends_on: []
 ---
 
 # Cybersecurity (defensive)
