@@ -1,6 +1,10 @@
 ---
 name: code-review
-description: Expert code review: approval standard, priority order of what to examine, risk-based depth, handling large changes, reviewing AI-generated code, writing precise comments, and review automation. Use when reviewing a diff or pull request, preparing a change for review, or setting up review practices.
+description: >-
+  Expert code review: approval standard, priority order of what to examine, risk-based depth, handling
+  large changes, reviewing AI-generated code, writing precise comments, and review automation. Use
+  when reviewing a diff or pull request, preparing a change for review, or setting up review
+  practices.
 ---
 
 # Code review
