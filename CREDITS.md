@@ -13,6 +13,8 @@ These skills are original writing. Each was composed by studying several public 
 | mobile | React Native and Expo documentation, Apple Human Interface Guidelines and App Store Review Guidelines, Google Play policy, platform accessibility guidance | Stack trade-offs, list and image performance, offline and sync patterns, store requirements, quality metrics |
 | devops | Docker and Kubernetes documentation, PostgreSQL documentation on concurrent index builds, the twelve-factor app | Image and runtime hygiene, deploy and rollback, migration safety, operability defaults |
 | data-ai | Retrieval and evaluation practice (hybrid search, reciprocal rank fusion, LLM-as-judge rubrics), provider documentation on prompt caching and batching | Retrieval architecture, eval design, cost and latency budgets |
+| video-editing | Platform creator guidance on aspect ratios and safe areas, editing and audio practice (loudness targets for streaming), encoder documentation | Beat structure, cut rhythm, caption rules, mix levels, export settings |
+| social-media | Platform help centres and creator guidance, community management practice | Format selection, cadence, cross-posting rules, moderation, measurement |
 
 Licenses: each source keeps its own license (for example, web.dev and Google Search Central text is published under Creative Commons, W3C documents under the W3C document license, MDN text under CC BY-SA). Because the text here is rewritten, those licenses do not transfer, but the ideas and numbers belong to their authors, so they are credited above. If you spot a missing credit or an error, open an issue.
 

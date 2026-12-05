@@ -17,6 +17,8 @@ The skills are written from scratch. Each one combines what several public sourc
 | [mobile](skills/mobile) | Stack choice, React Native patterns, offline sync, store release and staged rollout, crash and startup budgets |
 | [devops](skills/devops) | CI/CD pipelines, artifact promotion, deploy and rollback, containers and Kubernetes, observability, cost |
 | [data-ai](skills/data-ai) | Prompt vs RAG vs fine-tune, hybrid retrieval and reranking, eval harness and regression gates, cost and latency |
+| [video-editing](skills/video-editing) | Beat structure, cut rhythm, captions, audio levels, colour, export and per-platform deliverables |
+| [social-media](skills/social-media) | Platform and format choice, hooks and captions, cadence, cross-posting, community, measurement |
 
 ## Examples
 
@@ -35,7 +37,7 @@ Five of the six use only the Python standard library or a plain browser. Nothing
 
 ## Roadmap
 
-docs-writing, research, product-management, seo-marketing, social-media, video-editing.
+docs-writing, research, product-management, seo-marketing.
 
 ## Using a skill
 
