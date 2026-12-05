@@ -21,7 +21,7 @@ An account is a promise about what a follower will get. Every post either keeps 
 1. **Define the promise in one sentence:** who follows, for what, and how often. If the sentence needs an "and", it is two accounts.
 2. **Pick one primary platform** and post there properly before spreading thin (`references/platform-playbook.md`).
 3. **Plan in formats, not topics:** a format is repeatable (three-item list, before/after, one-question poll) and survives a bad idea.
-4. **Write the hook and the first frame together.** On every platform, the text and the image compete for the same two seconds.
+4. **Write the hook and the first frame together.** On every platform, the text and the image compete for the same two seconds. Hook structure and wording are owned by `content-creation` (`skills/content-creation/references/format-playbook.md`); this skill owns what happens around the hook: the platform format, the caption, the reply, the cadence.
 5. **Batch production, post on a schedule, reply daily.** Replies are the part most accounts skip and the part that builds the audience.
 6. **Measure per format, not per post.** One viral post teaches nothing; a format that works three times is a system.
 
