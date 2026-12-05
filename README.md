@@ -1,71 +1,52 @@
-# AI Agent Skills
+# Regional references
 
-A curated library of skills for AI coding and writing agents. Each skill is a folder with a `SKILL.md` (instructions an agent loads when the task matches) plus reference files with checklists and examples.
+Engineering notes for building in Arab and Islamic markets: the data protection law that applies, the payment rails people actually use, and the language and script rules that change the interface. One folder per country, one file per country, so a stale fact can be fixed without touching anything else.
 
-The skills are written from scratch. Each one combines what several public sources agree on, adds what a single source leaves out (for example, performance and search basics next to visual design), and cross-checks the facts against their sources. Where a skill was written from practice without re-reading the source that day, [CREDITS.md](CREDITS.md) says so.
+## Source rules
 
-## Skills
+1. **Law facts come from the official source**: the gazette, the regulator, or the ministry that issued the text. A law firm summary is useful for orientation and is labelled as such, never quoted as the law.
+2. **Every fact carries its status**: `[verified: <source>, read <date>]` or `[not verified]`. A file with more `[not verified]` lines than verified ones is a draft, and says so at the top.
+3. **Payments facts come from the provider's own documentation**, and fees and settlement terms come from the contract, not from a page.
+4. **Re-check dates live in `CLAIMS.md`**, one row per country file. The register is what makes this folder maintainable a year from now.
+5. **No legal advice.** These files describe what the text says and what an engineering team has to build. Whether a specific processing is lawful is a question for counsel.
 
-| Skill | What it covers |
-|---|---|
-| [web-design](skills/web-design) | Library selection (components, animation), buttons and controls, motion and interaction patterns, responsive layout, accessibility, performance, SEO integration |
-| [backend](skills/backend) | API design and logic, database design at scale (indexing, migrations, caching, partitioning), auth, reliability, MCP servers |
-| [content-creation](skills/content-creation) | Retention scripting, sourcing and fact logs, voice and dialect, platform mechanics, measurement |
-| [code-review](skills/code-review) | Approval standard, risk-based depth, large and AI-generated changes, comment craft, automation |
-| [testing-qa](skills/testing-qa) | Test architecture, Playwright patterns, contract and performance testing, flaky triage, release gates |
-| [cybersecurity](skills/cybersecurity) | OWASP Top 10:2025 playbook, pipeline security testing, incident response, cloud hardening, AI agent security |
-| [mobile](skills/mobile) | Stack choice, React Native patterns, offline sync, store release and staged rollout, crash and startup budgets |
-| [devops](skills/devops) | CI/CD pipelines, artifact promotion, deploy and rollback, containers and Kubernetes, observability, cost |
-| [data-ai](skills/data-ai) | Prompt vs RAG vs fine-tune, hybrid retrieval and reranking, eval harness and regression gates, cost and latency |
-| [video-editing](skills/video-editing) | Beat structure, cut rhythm, captions, audio levels, colour, export and per-platform deliverables |
-| [social-media](skills/social-media) | Platform and format choice, hooks and captions, cadence, cross-posting, community, measurement |
-
-## Examples
-
-Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to look at first and what the code is not.
-
-| Example | Runs with |
-|---|---|
-| [web-design](examples/web-design) | open `index.html` in a browser |
-| [backend](examples/backend) | `python3 server.py` |
-| [testing-qa](examples/testing-qa) | `python3 -m unittest` and `npx playwright test` |
-| [code-review](examples/code-review) | `git diff \| python3 review-lint.py` |
-| [cybersecurity](examples/cybersecurity) | `python3 secrets_scan.py .` |
-| [content-creation](examples/content-creation) | `python3 script_timing.py script.txt` |
-| [devops](examples/devops) | `docker build -t api:test .` and `kubectl apply --dry-run=server -f deployment.yaml` |
-| [data-ai](examples/data-ai) | `python3 rag_eval.py corpus.json --k 3` |
-| [mobile](examples/mobile) | `npx tsc --noEmit --strict --jsx react-jsx FeedList.tsx syncQueue.ts` |
-| [video-editing](examples/video-editing) | `./deliver.sh master.mp4 captions.srt out/` |
-| [social-media](examples/social-media) | `python3 validate_plan.py plan.json` |
-
-Five of the six use only the Python standard library or a plain browser. Nothing needs an install to try.
-
-## Library catalog
-
-[`catalog/libraries.md`](catalog/libraries.md) maps each job in a category to the libraries that do it, with a "choose when" column. Backend, observability, front end, mobile, devops, data and AI, content and video.
-
-## Roadmap
-
-docs-writing, research, product-management, seo-marketing.
-
-## Using a skill
-
-Copy a skill folder into your agent's skills directory (for example `.claude/skills/` for Claude Code, or the equivalent for your tool), or point your agent at the folder. The `description` line in each `SKILL.md` tells the agent when to use it.
-
-## Skill layout
+## Structure
 
 ```
-skills/<name>/
-  SKILL.md            instructions with name and description front matter
-  references/         checklists, examples, longer detail
-examples/<name>/      runnable code that shows the decisions in that skill
-catalog/              library choices by job, across every category
+regional/
+  README.md                  this index
+  _template.md               the file every country follows
+  <country>/
+    data-protection-and-payments.md
+    rtl-and-language.md      only where the country has a language rule worth its own file
 ```
 
-## Contributing
+## Country matrix
 
-Open an issue or pull request. Cite a source for any factual claim, write in your own words, and add the source to CREDITS.md.
+Status legend: **verified** means the core legal facts are read from official sources; **skeleton** means the file exists with sources listed and gaps marked; **to do** means no file yet.
 
-## License
+| Region | Country | Status | File |
+|---|---|---|---|
+| Gulf | United Arab Emirates | skeleton | `uae/data-protection-and-payments.md` |
+| Gulf | Saudi Arabia | verified (law dates and regulator) | `saudi/data-protection-and-payments.md` |
+| Gulf | Qatar | verified (law identity and regulator), dates open | `qatar/data-protection-and-payments.md` |
+| Gulf | Bahrain | verified (law identity, signing date, commencement rule) | `bahrain/data-protection-and-payments.md` |
+| Gulf | Oman | verified (decree, gazette issue, regulator, one-year commencement rule) | `oman/data-protection-and-payments.md` |
+| Gulf | Kuwait | to do | |
+| Levant and Iraq | Jordan, Lebanon, Iraq, Syria, Palestine | to do | |
+| North Africa | Egypt | draft, law-firm sourced | `skills/backend/references/egypt-payments-and-data-protection.md` |
+| North Africa | Morocco, Algeria, Tunisia, Libya, Sudan | to do | |
+| Non-Arab | Turkey, Pakistan, Indonesia, Malaysia, Nigeria | to do | |
 
-MIT. See [LICENSE](LICENSE).
+Egypt currently lives inside the backend skill because it was written for that skill's audience. It moves here when its facts are re-read from official sources.
+
+## Language and script
+
+The Arabic script and RTL rules are shared across these markets and live in one place: `skills/web-design/references/rtl-and-arabic-typography.md`. Country files point at it instead of repeating it. Voice and dialect guidance is in `skills/content-creation/references/arabic-dialect-and-voice.md`.
+
+## How to add a country
+
+1. Copy `_template.md` into `regional/<country>/data-protection-and-payments.md`.
+2. Fill only what you can read from an official source, and mark the rest `[not verified]`.
+3. Add the CLAIMS.md rows, including the re-check date.
+4. Add the row to the matrix above with the honest status.
