@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-05: 0 verified, 6 partial, 51 not yet covered, of 57.**
+**Coverage on 2026-12-05: 0 verified, 7 partial, 50 not yet covered, of 57.**
 
 Status legend:
 
@@ -36,7 +36,7 @@ Status legend:
 | Region | Country | Status | File |
 |---|---|---|---|
 | Gulf and Arabian Peninsula | Bahrain | partial | `bahrain/data-protection-and-payments.md` |
-| Gulf and Arabian Peninsula | Kuwait | not yet covered |  |
+| Gulf and Arabian Peninsula | Kuwait | partial | `kuwait/data-protection-and-payments.md` |
 | Gulf and Arabian Peninsula | Oman | partial | `oman/data-protection-and-payments.md` |
 | Gulf and Arabian Peninsula | Qatar | partial | `qatar/data-protection-and-payments.md` |
 | Gulf and Arabian Peninsula | Saudi Arabia | partial | `saudi/data-protection-and-payments.md` |
