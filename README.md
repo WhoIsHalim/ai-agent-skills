@@ -22,7 +22,7 @@ The skills are written from scratch. Each one combines what several public sourc
 
 ## Examples
 
-Six of the eleven skills ship runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: backend, code-review, content-creation, cybersecurity, testing-qa, web-design. The other five are reference-only for now, and the README says so on purpose.
+Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to look at first and what the code is not.
 
 | Example | Runs with |
 |---|---|
@@ -32,6 +32,11 @@ Six of the eleven skills ship runnable code in [`examples/`](examples) so the gu
 | [code-review](examples/code-review) | `git diff \| python3 review-lint.py` |
 | [cybersecurity](examples/cybersecurity) | `python3 secrets_scan.py .` |
 | [content-creation](examples/content-creation) | `python3 script_timing.py script.txt` |
+| [devops](examples/devops) | `docker build -t api:test .` and `kubectl apply --dry-run=server -f deployment.yaml` |
+| [data-ai](examples/data-ai) | `python3 rag_eval.py corpus.json --k 3` |
+| [mobile](examples/mobile) | `npx tsc --noEmit --strict --jsx react-jsx FeedList.tsx syncQueue.ts` |
+| [video-editing](examples/video-editing) | `./deliver.sh master.mp4 captions.srt out/` |
+| [social-media](examples/social-media) | `python3 validate_plan.py plan.json` |
 
 Five of the six use only the Python standard library or a plain browser. Nothing needs an install to try.
 
