@@ -24,6 +24,7 @@ Every number, version, price, limit or "current state" statement in this repo th
 | Load testing tool comparison: k6, Vegeta, Locust, Gatling | `skills/testing-qa/references/` | Each project's documentation | 2026-12-05 | 2027-06-05 | current at write time, volatile |
 | Scanning tool choices: Semgrep, Bandit, Trivy and pipeline wiring | `skills/cybersecurity/references/` | Each project's documentation | 2026-12-05 | 2027-06-05 | current at write time, volatile |
 | Mobile store review and release mechanics, framework version support | `skills/mobile/references/` | Apple App Store Review Guidelines and Google Play policy pages | 2026-12-05 | 2027-03-05 | current at write time, volatile |
+| Benchmark comparison with public skill repos: stars, skill counts, structure of inspected folders | `benchmarks/data.json`, `benchmarks/README.md` | GitHub REST API and raw file reads, URLs recorded per row in `data.json` | 2026-12-05 | 2027-03-05 | current at write time, volatile |
 | Model pricing, context limits and provider feature parity | `skills/data-ai/references/` | Each provider's pricing and model documentation | 2026-12-05 | 2027-03-05 | current at write time, very volatile |
 
 ## Retired claims
