@@ -62,3 +62,8 @@ Check each platform's current upload guidance before delivery: maximum length, f
 - Captions are accurate, in the right dialect or language, and readable at phone size.
 - Safe areas checked on the actual platform preview, not in the editor.
 - Master project saved with media consolidated, and every export named with platform, aspect and date.
+
+## Scripts
+
+- `scripts/audio_normalize.sh`: two-pass loudness normalisation with a true peak target, and the measured result printed back.
+  `./scripts/audio_normalize.sh input.mp4 output.mp4`
