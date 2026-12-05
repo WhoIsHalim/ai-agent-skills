@@ -36,7 +36,7 @@ The job is a boring deploy and a fast, honest recovery. Everything here serves t
 | Canary | Route a small % to the new version | You can measure success per cohort | Needs traffic splitting and good metrics |
 | Feature flag | Deploy dark, enable by flag | Decoupling release from deploy | Flag debt if not cleaned up |
 
-The schema is the hard part. Expand, migrate, contract: add the new column or table, write to both, backfill, switch reads, then remove the old path in a later release. Never ship a migration that the previous binary cannot tolerate.
+The schema is the hard part. The migration sequence itself is owned by the `backend` skill (`skills/backend/references/database-at-scale.md`); from the deploy side the only rule you add is that no migration ships unless the previous binary can run against the new schema.
 
 ## Operability defaults
 
