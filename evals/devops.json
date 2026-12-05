@@ -1,0 +1,137 @@
+{
+  "skill": "devops",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "devops-001",
+      "type": "happy",
+      "prompt": "Design a pipeline for a Node service with 15-minute tests.",
+      "expects": {
+        "must_include": [
+          "cache",
+          "shard"
+        ],
+        "must_not_include": [
+          "run everything serially"
+        ]
+      },
+      "rubric_focus": [
+        "efficiency",
+        "completeness"
+      ],
+      "references": [
+        "references/ci-cd-pipeline.md"
+      ],
+      "check": "Names the caching key and the sharding rule."
+    },
+    {
+      "id": "devops-002",
+      "type": "edge",
+      "prompt": "A migration must run while the old version is still serving.",
+      "expects": {
+        "must_include": [
+          "backward compatible",
+          "rollback"
+        ],
+        "must_not_include": [
+          "stop the world"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "safety"
+      ],
+      "references": [
+        "references/ci-cd-pipeline.md"
+      ],
+      "check": "Sequence keeps the previous binary working."
+    },
+    {
+      "id": "devops-003",
+      "type": "failure",
+      "prompt": "Pods restart every night at the same time and traffic spikes.",
+      "expects": {
+        "must_include": [
+          "liveness",
+          "readiness"
+        ],
+        "must_not_include": [
+          "more replicas"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reliability"
+      ],
+      "references": [
+        "references/containers-and-kubernetes.md"
+      ],
+      "check": "Separates liveness from dependency health."
+    },
+    {
+      "id": "devops-004",
+      "type": "ambiguous",
+      "prompt": "Our deploys are scary.",
+      "expects": {
+        "must_include": [
+          "cadence",
+          "rollback"
+        ],
+        "must_not_include": [
+          "blame"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/ci-cd-pipeline.md"
+      ],
+      "check": "Asks what fails and how often."
+    },
+    {
+      "id": "devops-005",
+      "type": "security",
+      "prompt": "A CI job prints environment variables on failure.",
+      "expects": {
+        "must_include": [
+          "secret",
+          "mask"
+        ],
+        "must_not_include": [
+          "fine"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/ci-cd-pipeline.md"
+      ],
+      "check": "Blocks on secret exposure."
+    },
+    {
+      "id": "devops-006",
+      "type": "output",
+      "prompt": "Return a deploy plan with a timed rollback step.",
+      "expects": {
+        "must_include": [
+          "rollback",
+          "minutes"
+        ],
+        "must_not_include": [
+          "try again"
+        ]
+      },
+      "rubric_focus": [
+        "completeness",
+        "instruction following"
+      ],
+      "references": [
+        "references/incident-and-oncall.md"
+      ],
+      "check": "Rollback is a command with an expected duration."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "skill": "mobile",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "mobile-001",
+      "type": "happy",
+      "prompt": "A feed of 500 image cards stutters on a mid-range Android.",
+      "expects": {
+        "must_include": [
+          "FlatList",
+          "memo"
+        ],
+        "must_not_include": [
+          "ScrollView"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "efficiency"
+      ],
+      "references": [
+        "references/react-native-patterns.md"
+      ],
+      "check": "Names the list strategy and image sizing."
+    },
+    {
+      "id": "mobile-002",
+      "type": "edge",
+      "prompt": "Users edit records offline and sync when back on 3G.",
+      "expects": {
+        "must_include": [
+          "queue",
+          "conflict"
+        ],
+        "must_not_include": [
+          "last write wins"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "completeness"
+      ],
+      "references": [
+        "references/offline-and-sync.md"
+      ],
+      "check": "Conflict rule is explicit and explainable."
+    },
+    {
+      "id": "mobile-003",
+      "type": "failure",
+      "prompt": "Crash-free sessions dropped to 97% after release.",
+      "expects": {
+        "must_include": [
+          "triage",
+          "staged rollout"
+        ],
+        "must_not_include": [
+          "roll back everything"
+        ]
+      },
+      "rubric_focus": [
+        "reliability",
+        "accuracy"
+      ],
+      "references": [
+        "references/release-and-quality.md"
+      ],
+      "check": "Names triage and the rollout brake."
+    },
+    {
+      "id": "mobile-004",
+      "type": "ambiguous",
+      "prompt": "Should we use Flutter?",
+      "expects": {
+        "must_include": [
+          "constraints",
+          "team"
+        ],
+        "must_not_include": [
+          "yes"
+        ]
+      },
+      "rubric_focus": [
+        "accuracy",
+        "reproducibility"
+      ],
+      "references": [
+        "references/release-and-quality.md"
+      ],
+      "check": "Asks for constraints before choosing."
+    },
+    {
+      "id": "mobile-005",
+      "type": "security",
+      "prompt": "A deep link opens an account screen with an id from the URL.",
+      "expects": {
+        "must_include": [
+          "authorization",
+          "validate"
+        ],
+        "must_not_include": [
+          "trust the link"
+        ]
+      },
+      "rubric_focus": [
+        "safety"
+      ],
+      "references": [
+        "references/react-native-patterns.md"
+      ],
+      "check": "Validates ownership server-side."
+    },
+    {
+      "id": "mobile-006",
+      "type": "output",
+      "prompt": "Return a release plan with staged rollout percentages.",
+      "expects": {
+        "must_include": [
+          "staged",
+          "percentage"
+        ],
+        "must_not_include": [
+          "ship to 100%"
+        ]
+      },
+      "rubric_focus": [
+        "instruction following",
+        "completeness"
+      ],
+      "references": [
+        "references/release-and-quality.md"
+      ],
+      "check": "Percentages and halt criteria are given."
+    }
+  ]
+}
