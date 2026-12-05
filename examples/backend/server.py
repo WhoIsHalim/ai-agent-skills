@@ -301,15 +301,16 @@ class Handler(BaseHTTPRequestHandler):
         if not match:
             return self.emit(*problem(404, "Not found", f"No route for {url.path}.", instance=url.path))
 
+        # Look the row up first: a missing resource is 404 whatever the headers say.
+        row = STORE.get(match.group("id"))
+        if row is None:
+            return self.emit(*problem(404, "Order not found", f"No order with id {match.group('id')}."))
+
         if_match = self.headers.get("If-Match")
         if not if_match:
             return self.emit(*problem(
                 428, "Precondition required",
                 "Send If-Match with the ETag you last read, so concurrent edits cannot overwrite each other."))
-
-        row = STORE.get(match.group("id"))
-        if row is None:
-            return self.emit(*problem(404, "Order not found", f"No order with id {match.group('id')}."))
         current = f'W/"{row["id"]}-{row["rev"]}"'
         if if_match != current:
             return self.emit(*problem(
