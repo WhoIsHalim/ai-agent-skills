@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-06: 0 verified, 49 partial, 8 not yet covered, of 57.**
+**Coverage on 2026-12-06: 0 verified, 57 partial, 0 not yet covered, of 57. Every country in scope has a file; none is fully verified yet.**
 
 Status legend:
 
@@ -84,14 +84,14 @@ Status legend:
 | South Asia | Bangladesh | partial | `bangladesh/data-protection-and-payments.md` |
 | South Asia | Maldives | partial | `maldives/data-protection-and-payments.md` |
 | South Asia | Pakistan | partial | `pakistan/data-protection-and-payments.md` |
-| Southeast Asia | Brunei | not yet covered |  |
-| Southeast Asia | Indonesia | not yet covered |  |
-| Southeast Asia | Malaysia | not yet covered |  |
-| Caucasus and Europe | Albania | not yet covered |  |
-| Caucasus and Europe | Azerbaijan | not yet covered |  |
-| Caucasus and Europe | Turkey | not yet covered |  |
-| South America | Guyana | not yet covered |  |
-| South America | Suriname | not yet covered |  |
+| Southeast Asia | Brunei | partial | `brunei/data-protection-and-payments.md` |
+| Southeast Asia | Indonesia | partial | `indonesia/data-protection-and-payments.md` |
+| Southeast Asia | Malaysia | partial | `malaysia/data-protection-and-payments.md` |
+| Caucasus and Europe | Albania | partial | `albania/data-protection-and-payments.md` |
+| Caucasus and Europe | Azerbaijan | partial | `azerbaijan/data-protection-and-payments.md` |
+| Caucasus and Europe | Turkey | partial | `turkey/data-protection-and-payments.md` |
+| South America | Guyana | partial | `guyana/data-protection-and-payments.md` |
+| South America | Suriname | partial | `suriname/data-protection-and-payments.md` |
 
 The older Egypt note inside the backend skill is kept for its payments detail; the regional Egypt file supersedes it for the law and the regulator.
 
