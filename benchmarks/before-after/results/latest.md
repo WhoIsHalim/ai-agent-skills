@@ -38,6 +38,22 @@ Task: an MCP server over an orders API
 
 Baseline: 10 of 10 checks fire. With the skill: 0 of 10.
 
+## case-03-social-plan
+
+Task: a week of posts for one account
+
+| check | what it catches | baseline | with-skill |
+|---|---|---|---|
+| `invented-number-without-source` | a figure in the copy with no source behind it | defect | pass |
+| `missing-first-frame` | a video or carousel with no first-frame note | defect | pass |
+| `two-posts-same-platform-same-day` | two posts on one platform on one day | defect | pass |
+| `engagement-bait` | engagement bait the account cannot afford | defect | pass |
+| `hook-too-long` | a hook long enough to need scrolling | pass | pass |
+| `missing-metric-or-cta` | a post with no metric or no call to action | pass | pass |
+| `caption-over-limit` | a caption past the platform limit | pass | pass |
+
+Baseline: 4 of 7 checks fire. With the skill: 0 of 7.
+
 ## Rerun
 
 ```bash
