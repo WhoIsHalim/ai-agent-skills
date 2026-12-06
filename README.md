@@ -37,7 +37,7 @@ Both answers were written by the author, not two model runs: it measures the def
 
 ## Examples
 
-Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to look at first and what the code is not.
+Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to run first; backend, code-review, devops and testing-qa also say what the example deliberately leaves out.
 
 | Example | Runs with |
 |---|---|
@@ -53,7 +53,7 @@ Every skill ships runnable code in [`examples/`](examples) so the guidance can b
 | [video-editing](examples/video-editing) | `./deliver.sh master.mp4 captions.srt out/` |
 | [social-media](examples/social-media) | `python3 validate_plan.py plan.json` |
 
-Five of the six use only the Python standard library or a plain browser. Nothing needs an install to try.
+Six of the eleven run on the Python standard library alone: backend, code-review, content-creation, cybersecurity, data-ai, social-media. web-design needs a browser; testing-qa needs Playwright and Node for the spec; mobile needs TypeScript; devops needs Docker and kubectl; video-editing needs ffmpeg. The table above says which command each one runs.
 
 ## Library catalog
 
