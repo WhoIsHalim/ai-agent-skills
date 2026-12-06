@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-05: 0 verified, 13 partial, 44 not yet covered, of 57.**
+**Coverage on 2026-12-05: 0 verified, 16 partial, 41 not yet covered, of 57.**
 
 Status legend:
 
@@ -47,12 +47,12 @@ Status legend:
 | Levant and Iraq | Lebanon | partial | `lebanon/data-protection-and-payments.md` |
 | Levant and Iraq | Palestine | partial | `palestine/data-protection-and-payments.md` |
 | Levant and Iraq | Syria | partial | `syria/data-protection-and-payments.md` |
-| North Africa | Algeria | not yet covered |  |
+| North Africa | Algeria | partial | `algeria/data-protection-and-payments.md` |
 | North Africa | Egypt | partial (draft, law-firm sourced, needs re-sourcing) | `skills/backend/references/egypt-payments-and-data-protection.md` |
 | North Africa | Libya | not yet covered |  |
-| North Africa | Morocco | not yet covered |  |
+| North Africa | Morocco | partial | `morocco/data-protection-and-payments.md` |
 | North Africa | Sudan | not yet covered |  |
-| North Africa | Tunisia | not yet covered |  |
+| North Africa | Tunisia | partial | `tunisia/data-protection-and-payments.md` |
 | Horn of Africa | Comoros | not yet covered |  |
 | Horn of Africa | Djibouti | not yet covered |  |
 | Horn of Africa | Somalia | not yet covered |  |
