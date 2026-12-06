@@ -1,4 +1,4 @@
-# AI Agent Skills
+# Workbench
 
 A curated library of skills for AI coding and writing agents. Each skill is a folder with a `SKILL.md` (instructions an agent loads when the task matches) plus reference files with checklists and examples.
 
