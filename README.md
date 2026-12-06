@@ -11,7 +11,7 @@ The skills are written from scratch. Each one combines what several public sourc
 | Case | Baseline | With the skill |
 |---|---|---|
 | A flaky Playwright checkout test (testing-qa) | 8 of 8 checks fire | 0 of 8 |
-| An MCP server over an orders API (backend) | 9 of 9 checks fire | 0 of 9 |
+| An MCP server over an orders API (backend) | 10 of 10 checks fire | 0 of 10 |
 
 ```bash
 python3 benchmarks/before-after/run.py
