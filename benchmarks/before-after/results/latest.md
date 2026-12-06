@@ -54,6 +54,22 @@ Task: a week of posts for one account
 
 Baseline: 4 of 7 checks fire. With the skill: 0 of 7.
 
+## case-04-video-delivery
+
+Task: deliver one edit to three placements
+
+| check | what it catches | baseline | with-skill |
+|---|---|---|---|
+| `one-export-for-every-placement` | the same framing exported for every placement | defect | pass |
+| `no-loudness-normalisation` | loudness left to chance per export | defect | pass |
+| `no-streaming-flag` | no faststart, so playback waits for a download | defect | pass |
+| `no-pixel-format` | pixel format not pinned, so some players refuse the file | defect | pass |
+| `captions-not-fitted-per-frame` | one caption style scaled across every aspect | defect | pass |
+| `no-measurement` | nothing measures the export that shipped | defect | pass |
+| `letterboxed-instead-of-framed` | a vertical deliverable letterboxed from the master | defect | pass |
+
+Baseline: 7 of 7 checks fire. With the skill: 0 of 7.
+
 ## Rerun
 
 ```bash
