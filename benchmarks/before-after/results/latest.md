@@ -33,9 +33,10 @@ Task: an MCP server over an orders API
 | `missing-annotations` | no read-only or destructive annotations | defect | pass |
 | `no-auth-check` | tool calls are not authorized per call | defect | pass |
 | `unbounded-payload` | response size is not capped for a context window | defect | pass |
+| `legacy-sdk-import` | imports the v1 SDK package, which serves 2025-era clients only | defect | pass |
 | `no-request-timeout` | upstream calls can hang forever | defect | pass |
 
-Baseline: 9 of 9 checks fire. With the skill: 0 of 9.
+Baseline: 10 of 10 checks fire. With the skill: 0 of 10.
 
 ## Rerun
 
