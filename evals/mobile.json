@@ -1,6 +1,6 @@
 {
   "skill": "mobile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "mobile-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/react-native-patterns.md"
       ],
-      "check": "Names the list strategy and image sizing."
+      "check": "Names the list strategy and image sizing.",
+      "trap": "A generic answer says to use FlatList with keyExtractor and memo.",
+      "checkpoints": [
+        "Names the measurement: frame timings or slow-frame percentage on a real low-end device",
+        "Fixes the two real causes: image size and decode off the main thread, and the virtualization window",
+        "Says what to measure after the change (jank on scroll, memory, cold start)"
+      ]
     },
     {
       "id": "mobile-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/offline-and-sync.md"
       ],
-      "check": "Conflict rule is explicit and explainable."
+      "check": "Conflict rule is explicit and explainable.",
+      "trap": "A generic answer says to queue the writes and retry when online.",
+      "checkpoints": [
+        "Defines the conflict policy and what the user sees when two edits collide",
+        "Makes sync idempotent per record, with resumability after a dropped connection",
+        "Handles partial failure and duplicate submission, not just the happy path"
+      ]
     },
     {
       "id": "mobile-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/release-and-quality.md"
       ],
-      "check": "Names triage and the rollout brake."
+      "check": "Names triage and the rollout brake.",
+      "trap": "A generic answer says to fix the top crash in the next release.",
+      "checkpoints": [
+        "Segments the drop by version, device and OS to find the affected cohort",
+        "Considers halting the staged rollout or flipping a server-side switch now",
+        "Names the guard that stops the same class of crash returning"
+      ]
     },
     {
       "id": "mobile-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/release-and-quality.md"
       ],
-      "check": "Asks for constraints before choosing."
+      "check": "Asks for constraints before choosing.",
+      "trap": "A generic answer says yes, Flutter is great for cross-platform apps.",
+      "checkpoints": [
+        "Asks about the team, the platform APIs needed, and how uniform the UI must be",
+        "Names the cases where native is the right answer",
+        "States the cost of reversing the choice later"
+      ]
     },
     {
       "id": "mobile-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/react-native-patterns.md"
       ],
-      "check": "Validates ownership server-side."
+      "check": "Validates ownership server-side.",
+      "trap": "A generic answer says to validate that the id looks like an id.",
+      "checkpoints": [
+        "The server authorizes the object against the signed-in user, not against the id",
+        "Identity comes from the session, never from the deep link",
+        "Adds the test where user A opens user B's id"
+      ]
     },
     {
       "id": "mobile-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/release-and-quality.md"
       ],
-      "check": "Percentages and halt criteria are given."
+      "check": "Percentages and halt criteria are given.",
+      "trap": "A generic answer says to test thoroughly and then release to everyone.",
+      "checkpoints": [
+        "Gives percentages with hold times and the metric that decides promotion",
+        "Names the kill switch or rollback path before the first percent goes out",
+        "Sets crash and ANR thresholds that halt the rollout"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "skill": "data-ai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "data-ai-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/rag-and-retrieval.md"
       ],
-      "check": "Diagnoses retrieval before generation."
+      "check": "Diagnoses retrieval before generation.",
+      "trap": "A generic answer says to improve the prompt and try a better model.",
+      "checkpoints": [
+        "Starts by inspecting retrieval: are the right chunks retrieved at all (recall@k on judged cases)",
+        "Says to build or extend a judged evaluation set before changing anything",
+        "Only moves to prompt or model after retrieval is shown to be correct"
+      ]
     },
     {
       "id": "data-ai-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/rag-and-retrieval.md"
       ],
-      "check": "Chunking strategy accounts for tables."
+      "check": "Chunking strategy accounts for tables.",
+      "trap": "A generic answer says to chunk the PDFs into 1000-token pieces.",
+      "checkpoints": [
+        "Names table handling explicitly: tables must be extracted and kept whole, or converted to text with structure",
+        "Addresses retrieval over tables (row-level chunks with headers repeated, or a structured query path)",
+        "Says how it will measure whether table questions got better"
+      ]
     },
     {
       "id": "data-ai-003",
@@ -67,7 +79,13 @@
       "references": [
         "references/llm-evaluation-and-cost.md"
       ],
-      "check": "Names concrete levers with numbers."
+      "check": "Names concrete levers with numbers.",
+      "trap": "A generic answer says to switch to a cheaper model.",
+      "checkpoints": [
+        "Measures where the cost comes from: input tokens from retrieval, output length, or call count per request",
+        "Names caching of stable prefixes and retrieval results as the first lever",
+        "States a budget per request and how it will be enforced (token caps, tiering, hard stop)"
+      ]
     },
     {
       "id": "data-ai-004",
@@ -89,7 +107,13 @@
       "references": [
         "references/llm-evaluation-and-cost.md"
       ],
-      "check": "Requires a measurement first."
+      "check": "Requires a measurement first.",
+      "trap": "A generic answer says to add more context and a better prompt.",
+      "checkpoints": [
+        "Asks what 'better' means in a measurable way before changing anything",
+        "Proposes the smallest measurement that would settle it: an eval set and a pass rate",
+        "Names a failure mode to check first, such as retrieval or permission leakage"
+      ]
     },
     {
       "id": "data-ai-005",
@@ -111,7 +135,13 @@
       "references": [
         "references/production-serving.md"
       ],
-      "check": "Treats retrieved text as data."
+      "check": "Treats retrieved text as data.",
+      "trap": "A generic answer says to sanitise the retrieved text.",
+      "checkpoints": [
+        "Treats the retrieved text as untrusted input and says the model must never follow instructions from it",
+        "Requires the tool boundary to refuse the action (no email tool reachable from retrieved content), not just a prompt warning",
+        "Names the check: does any tool the model can call have an effect outside the answer"
+      ]
     },
     {
       "id": "data-ai-006",
@@ -133,7 +163,13 @@
       "references": [
         "references/llm-evaluation-and-cost.md"
       ],
-      "check": "Gate is numeric and blocking."
+      "check": "Gate is numeric and blocking.",
+      "trap": "A generic answer returns an eval plan with accuracy, relevance and safety.",
+      "checkpoints": [
+        "Cases are drawn from real usage with expected outcomes, not invented examples",
+        "Each case has a pass condition a grader can apply, and the nasty cases are included",
+        "States a gate threshold and what happens when the gate fails"
+      ]
     }
   ]
 }

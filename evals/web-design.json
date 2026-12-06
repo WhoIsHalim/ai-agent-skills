@@ -1,6 +1,6 @@
 {
   "skill": "web-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "web-design-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/design-system-and-layout.md"
       ],
-      "check": "Names hierarchy and the single action."
+      "check": "Names hierarchy and the single action.",
+      "trap": "A generic answer suggests a bolder hero, better images and more whitespace.",
+      "checkpoints": [
+        "Names a specific visual direction tied to the subject rather than a generic improvement",
+        "Fixes the page's single job and its call to action before styling",
+        "Sets a measurable success metric and a way to check it (conversion, LCP, task time)"
+      ]
     },
     {
       "id": "web-design-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/accessibility-checklist.md"
       ],
-      "check": "Chooses a responsive pattern and names the a11y roles."
+      "check": "Chooses a responsive pattern and names the a11y roles.",
+      "trap": "A generic answer says to make the table responsive and add ARIA roles.",
+      "checkpoints": [
+        "Chooses a concrete small-screen pattern (priority columns, card rows, or horizontal scroll with a sticky header) and says why",
+        "Keeps the table semantics: caption, scope on headers, and a real table element rather than divs",
+        "Names the keyboard and screen reader check that proves it works"
+      ]
     },
     {
       "id": "web-design-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/performance-seo-responsive.md"
       ],
-      "check": "Finds the LCP element first."
+      "check": "Finds the LCP element first.",
+      "trap": "A generic answer says to compress images and add lazy loading.",
+      "checkpoints": [
+        "Identifies the LCP element first and fixes that element's delivery path",
+        "Names concrete levers: responsive image sizes, preload the hero, font-display, and removing render-blocking JS",
+        "Sets the target (2.5 s or less on a mid-range phone profile) and the measurement method"
+      ]
     },
     {
       "id": "web-design-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/design-system-and-layout.md"
       ],
-      "check": "Asks for a direction and a reference."
+      "check": "Asks for a direction and a reference.",
+      "trap": "A generic answer adds gradients, shadows and animations.",
+      "checkpoints": [
+        "Asks what the page is for and who it serves before styling",
+        "Spends boldness in one place and keeps the rest quiet",
+        "Names the generic tells it will avoid and the check for them"
+      ]
     },
     {
       "id": "web-design-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/buttons-and-controls.md"
       ],
-      "check": "Blocks on XSS."
+      "check": "Blocks on XSS.",
+      "trap": "A generic answer says to escape the HTML before rendering.",
+      "checkpoints": [
+        "Says innerHTML is the wrong primitive: render text nodes or a sanitised markdown path",
+        "Names the sanitizer and its policy if rich HTML is genuinely required, and where it runs",
+        "Adds the test: a payload that must not execute"
+      ]
     },
     {
       "id": "web-design-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/buttons-and-controls.md"
       ],
-      "check": "Values match the checklist."
+      "check": "Values match the checklist.",
+      "trap": "A generic answer gives a colour and a padding value.",
+      "checkpoints": [
+        "Gives visible focus states that pass contrast and are not removed without a replacement",
+        "Gives hit areas of at least 44 by 44 CSS pixels with the spacing that keeps them apart",
+        "Covers the states: default, hover, active, focus-visible, disabled, loading"
+      ]
     }
   ]
 }

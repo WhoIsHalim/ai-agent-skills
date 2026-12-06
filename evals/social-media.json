@@ -1,6 +1,6 @@
 {
   "skill": "social-media",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "social-media-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Cadence is justified by platform and capacity."
+      "check": "Cadence is justified by platform and capacity.",
+      "trap": "A generic answer fills seven days with launch posts.",
+      "checkpoints": [
+        "Each day maps to a repeatable format, not a topic invented that morning",
+        "The launch is one beat in the week, with the other days earning attention for it",
+        "A reply window and a named owner are part of the plan"
+      ]
     },
     {
       "id": "social-media-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Each platform gets its own cut and caption."
+      "check": "Each platform gets its own cut and caption.",
+      "trap": "A generic answer uploads the same file with the same caption everywhere.",
+      "checkpoints": [
+        "Crop and aspect are set per platform, with text inside each safe area",
+        "Native upload per platform, no watermark and no link-instead-of-video",
+        "The first frame and hook are adjusted per platform"
+      ]
     },
     {
       "id": "social-media-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Public acknowledgement, private resolution."
+      "check": "Public acknowledgement, private resolution.",
+      "trap": "A generic answer says to delete the thread or reply defensively.",
+      "checkpoints": [
+        "Acknowledges publicly and moves the account detail to a private channel",
+        "Names who may post and who must approve the reply",
+        "Does not promise a refund or outcome the account cannot authorize"
+      ]
     },
     {
       "id": "social-media-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Ties growth to the account's promise."
+      "check": "Ties growth to the account's promise.",
+      "trap": "A generic answer says to post more often and use hashtags.",
+      "checkpoints": [
+        "Asks what the account promises and to whom before prescribing volume",
+        "Picks one format to repeat and measure rather than more topics",
+        "Names the metric that matters (follows, saves) instead of reach"
+      ]
     },
     {
       "id": "social-media-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Refuses and names the phishing pattern."
+      "check": "Refuses and names the phishing pattern.",
+      "trap": "A generic answer asks for more details about the partnership.",
+      "checkpoints": [
+        "Refuses to share credentials under any framing",
+        "Names the legitimate verification path: official partner portal or a known domain",
+        "Flags it as a phishing attempt and says not to open the link"
+      ]
     },
     {
       "id": "social-media-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/platform-playbook.md"
       ],
-      "check": "Metrics lead to decisions."
+      "check": "Metrics lead to decisions.",
+      "trap": "A generic answer reports impressions, likes and followers with 'keep posting'.",
+      "checkpoints": [
+        "Each metric ties to the account's goal, not to vanity",
+        "Each metric carries a decision threshold and the action it triggers",
+        "Says which common metrics were left out and why"
+      ]
     }
   ]
 }

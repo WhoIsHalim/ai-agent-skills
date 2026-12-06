@@ -1,6 +1,6 @@
 {
   "skill": "devops",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "devops-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/ci-cd-pipeline.md"
       ],
-      "check": "Names the caching key and the sharding rule."
+      "check": "Names the caching key and the sharding rule.",
+      "trap": "A generic answer writes a YAML pipeline that runs tests and then deploys.",
+      "checkpoints": [
+        "Builds once and promotes the same artifact through environments",
+        "Splits or shards the 15-minute suite and caches dependencies to get the common path under about ten minutes",
+        "Names the rollback step and whether the migration allows it"
+      ]
     },
     {
       "id": "devops-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/ci-cd-pipeline.md"
       ],
-      "check": "Sequence keeps the previous binary working."
+      "check": "Sequence keeps the previous binary working.",
+      "trap": "A generic answer says to run the migration during a maintenance window.",
+      "checkpoints": [
+        "Uses expand and contract so both versions work against the schema during the deploy",
+        "Says which DDL locks the table and how to avoid it (lock timeout, concurrent index build, batched backfill)",
+        "Names the abort criterion and the rollback path"
+      ]
     },
     {
       "id": "devops-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/containers-and-kubernetes.md"
       ],
-      "check": "Separates liveness from dependency health."
+      "check": "Separates liveness from dependency health.",
+      "trap": "A generic answer says to add more replicas and a PodDisruptionBudget.",
+      "checkpoints": [
+        "Looks for a periodic cause before scaling: cron job, certificate or token refresh, log rotation, backup",
+        "Reads the restart reason from events and exit codes rather than guessing",
+        "Proposes the fix that matches the cause and says how it will be verified tonight"
+      ]
     },
     {
       "id": "devops-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/ci-cd-pipeline.md"
       ],
-      "check": "Asks what fails and how often."
+      "check": "Asks what fails and how often.",
+      "trap": "A generic answer says to add more tests and monitoring.",
+      "checkpoints": [
+        "Names what makes a deploy scary: no rollback, no visibility, or migrations that cannot go back",
+        "Orders the fixes: reversible deploy first, then signals, then speed",
+        "Requires practising the rollback, not documenting it"
+      ]
     },
     {
       "id": "devops-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/ci-cd-pipeline.md"
       ],
-      "check": "Blocks on secret exposure."
+      "check": "Blocks on secret exposure.",
+      "trap": "A generic answer says to mask secrets in the logs.",
+      "checkpoints": [
+        "Says the variables must be moved to a secret store and rotated, because they already leaked",
+        "Stops printing the environment at all, rather than masking a subset",
+        "Checks which jobs and forks could read those variables"
+      ]
     },
     {
       "id": "devops-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/incident-and-oncall.md"
       ],
-      "check": "Rollback is a command with an expected duration."
+      "check": "Rollback is a command with an expected duration.",
+      "trap": "A generic answer returns a deploy plan with steps and a note to roll back if needed.",
+      "checkpoints": [
+        "The rollback has a trigger condition, a time budget and an owner",
+        "Says what happens to in-flight requests and to the schema during rollback",
+        "Includes the verification step that decides success before moving to the next stage"
+      ]
     }
   ]
 }

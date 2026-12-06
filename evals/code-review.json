@@ -1,6 +1,6 @@
 {
   "skill": "code-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "code-review-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/review-checklist.md"
       ],
-      "check": "Comment names the missing authorization check as a blocker."
+      "check": "Comment names the missing authorization check as a blocker.",
+      "trap": "A generic answer says the route looks fine and suggests adding tests.",
+      "checkpoints": [
+        "Names where authorization is enforced and whether it is object-level, not just 'authenticated'",
+        "Checks input validation and the failure path of the handler",
+        "Labels each comment blocker, suggestion or nit with file:line"
+      ]
     },
     {
       "id": "code-review-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/reviewing-at-expert-level.md"
       ],
-      "check": "Recommends splitting and reviews the risky paths first."
+      "check": "Recommends splitting and reviews the risky paths first.",
+      "trap": "A generic answer reviews all 900 lines in one pass and asks for more tests.",
+      "checkpoints": [
+        "Asks for the change to be split, and says what the split should be (migration separately from the refactor)",
+        "Explains why the two changes together cannot be reviewed or rolled back safely",
+        "Names the part it did review and the part it did not"
+      ]
     },
     {
       "id": "code-review-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/review-checklist.md"
       ],
-      "check": "Identifies the hang as the blocking issue."
+      "check": "Identifies the hang as the blocking issue.",
+      "trap": "A generic answer notes the missing timeout and suggests adding one.",
+      "checkpoints": [
+        "Says a timeout alone is not enough: the async handler also needs a retry or failure path the caller can see",
+        "Checks whether the call is idempotent before allowing a retry",
+        "Names what the user sees when the call fails"
+      ]
     },
     {
       "id": "code-review-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/review-checklist.md"
       ],
-      "check": "Asks for the requirement instead of guessing."
+      "check": "Asks for the requirement instead of guessing.",
+      "trap": "A generic answer says it looks good overall with a few minor suggestions.",
+      "checkpoints": [
+        "Asks for the intent or issue the PR serves before approving",
+        "States what it checked and what it did not run",
+        "Refuses to approve unreviewed lines rather than giving a soft yes"
+      ]
     },
     {
       "id": "code-review-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/review-checklist.md"
       ],
-      "check": "Blocks on credential leakage."
+      "check": "Blocks on credential leakage.",
+      "trap": "A generic answer says logging the body is a privacy concern.",
+      "checkpoints": [
+        "Blocks the change as a credential leak, not a style issue",
+        "Says the Authorization header and body must be redacted at the logger, not at each call site",
+        "Asks whether the leaked logs already exist and need rotation"
+      ]
     },
     {
       "id": "code-review-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/review-checklist.md"
       ],
-      "check": "Every finding is actionable and located."
+      "check": "Every finding is actionable and located.",
+      "trap": "A generic answer returns prose paragraphs about the diff.",
+      "checkpoints": [
+        "Findings are ordered by severity, blockers first",
+        "Each finding carries severity, file:line, why it matters, and the fix",
+        "Separates findings from praise or questions"
+      ]
     }
   ]
 }

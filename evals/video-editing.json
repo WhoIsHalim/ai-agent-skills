@@ -1,6 +1,6 @@
 {
   "skill": "video-editing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "video-editing-001",
@@ -22,7 +22,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Fixes pacing at the structure level."
+      "check": "Fixes pacing at the structure level.",
+      "trap": "A generic answer says to add B-roll and a music bed.",
+      "checkpoints": [
+        "Finds the slow beats by measuring time per beat or the absence of a visual change",
+        "Cuts or splits the beat instead of decorating it",
+        "Verifies the fix by watching on a phone, sound off"
+      ]
     },
     {
       "id": "video-editing-002",
@@ -44,7 +50,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Reframes per target with safe areas."
+      "check": "Reframes per target with safe areas.",
+      "trap": "A generic answer exports the same timeline twice.",
+      "checkpoints": [
+        "Reframes per aspect and keeps text and faces inside each safe area",
+        "Exports from the master with per-platform settings",
+        "Checks the platform's own preview rather than the editor"
+      ]
     },
     {
       "id": "video-editing-003",
@@ -66,7 +78,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Names EQ range and loudness target."
+      "check": "Names EQ range and loudness target.",
+      "trap": "A generic answer raises the dialogue volume.",
+      "checkpoints": [
+        "Fixes the frequency problem: high-pass the rumble and lift presence for a phone speaker",
+        "Checks loudness and true peak against the platform target",
+        "Verifies on an actual phone speaker, not headphones"
+      ]
     },
     {
       "id": "video-editing-004",
@@ -88,7 +106,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Asks what the video is for."
+      "check": "Asks what the video is for.",
+      "trap": "A generic answer adds transitions and a better LUT.",
+      "checkpoints": [
+        "Asks what 'better' means: retention, clarity, or brand fit",
+        "Fixes structure and audio before colour",
+        "Names the first frame and hook as the first thing to fix"
+      ]
     },
     {
       "id": "video-editing-005",
@@ -109,7 +133,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Checks permission before publishing."
+      "check": "Checks permission before publishing.",
+      "trap": "A generic answer posts a short clip as a teaser.",
+      "checkpoints": [
+        "Checks the contract or embargo before anything is published",
+        "Gets the client's approval in writing for the specific clip",
+        "Offers the alternatives: internal review, or a scheduled post after release"
+      ]
     },
     {
       "id": "video-editing-006",
@@ -131,7 +161,13 @@
       "references": [
         "references/short-form-edit.md"
       ],
-      "check": "Command is runnable with named targets."
+      "check": "Command is runnable with named targets.",
+      "trap": "A generic answer returns a volume filter that just boosts the track.",
+      "checkpoints": [
+        "Uses two-pass loudnorm with I, LRA and TP targets",
+        "Prints the measured values after the run so the result can be checked",
+        "Names the loudness target for the delivery platform"
+      ]
     }
   ]
 }
