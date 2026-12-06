@@ -4,6 +4,10 @@ All notable changes to this repo are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- The repository is renamed `WhoIsHalim/workbench`. The plugin name, homepage and repository fields, the install instructions and the benchmark records now use the new name, and `.claude-plugin/marketplace.json` is added so the repo can be installed with `claude plugin marketplace add WhoIsHalim/workbench`.
+
 ### Added
 
 - `benchmarks/before-after/`: two cases (a flaky Playwright checkout test, an MCP server over an orders API) each answered from the common defaults and from the skill, with checks that encode the rules. `run.py` scores both, writes `results/latest.md`, and gates CI.

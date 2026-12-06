@@ -7,7 +7,7 @@ This repo is a set of skills, not an application. How you install it depends on 
 The repo is laid out as a plugin: `skills/` at the root and a manifest at `.claude-plugin/plugin.json`, which is the standard layout Claude Code discovers.
 
 ```bash
-claude --plugin-dir /path/to/ai-agent-skills
+claude --plugin-dir /path/to/workbench
 ```
 
 Or copy the skill folder you need into your skills directory:
