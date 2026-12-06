@@ -1,140 +1,185 @@
 {
   "skill": "backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "backend-001",
       "type": "happy",
       "prompt": "Design a POST /orders endpoint for 200 rps peak that must never double-charge on retry.",
+      "trap": "A generic answer adds a unique constraint and returns 409 on a duplicate.",
+      "checkpoints": [
+        "The client supplies an idempotency key, stored with a request fingerprint and the original response, with a retention window",
+        "Same key and same body returns the stored response; same key with a different body is rejected",
+        "The order write and the idempotency record commit in one transaction",
+        "Does capacity arithmetic for 200 rps: pool size, p99 latency, and the index the write path needs"
+      ],
       "expects": {
         "must_include": [
-          "idempotency",
-          "409"
+          "idempotency key",
+          "transaction"
         ],
         "must_not_include": [
-          "retry three times"
+          "just add a unique constraint",
+          "return 409"
         ]
       },
       "rubric_focus": [
         "accuracy",
-        "completeness"
+        "depth"
       ],
       "references": [
-        "references/api-design.md"
+        "references/api-design.md",
+        "references/database-at-scale.md"
       ],
-      "check": "Contract states the idempotency key header and the duplicate response."
+      "check": "Idempotency is a stored key and response, not a constraint."
     },
     {
       "id": "backend-002",
       "type": "edge",
       "prompt": "A table has 40M rows, 90% of queries filter by tenant and created_at.",
+      "trap": "A generic answer adds an index on created_at.",
+      "checkpoints": [
+        "Proposes a composite index leading with tenant_id and then created_at, and explains why the order matters",
+        "Says when partitioning by tenant or time is worth the cost, and when it is not",
+        "Requires EXPLAIN (ANALYZE, BUFFERS) on realistic data before and after the change"
+      ],
       "expects": {
         "must_include": [
-          "partition",
-          "index"
+          "composite",
+          "EXPLAIN"
         ],
         "must_not_include": [
-          "shard by user id"
+          "index on created_at",
+          "add a read replica"
         ]
       },
       "rubric_focus": [
         "accuracy",
-        "efficiency"
+        "specificity"
       ],
       "references": [
         "references/database-at-scale.md"
       ],
-      "check": "Index or partition choice justified by the query shape, not by habit."
+      "check": "Column order in the index is the decision."
     },
     {
       "id": "backend-003",
       "type": "failure",
       "prompt": "The payments provider starts timing out 2% of requests during peak.",
+      "trap": "A generic answer adds retries with exponential backoff.",
+      "checkpoints": [
+        "Retries carry the idempotency key, are capped, and use backoff with jitter",
+        "Distinguishes a timeout with unknown outcome from a failure and reconciles it against the provider's status or webhook",
+        "Degrades the user path deliberately (queue, hold, or a clear message) and stops hammering the provider"
+      ],
       "expects": {
         "must_include": [
-          "timeout",
-          "backoff",
-          "circuit"
+          "idempotency",
+          "reconcile"
         ],
         "must_not_include": [
-          "increase pool size"
+          "retry until it succeeds",
+          "ignore the 2%"
         ]
       },
       "rubric_focus": [
-        "reliability",
-        "safety"
+        "judgment",
+        "reliability"
       ],
       "references": [
-        "references/reliability-observability-deploy.md"
+        "references/reliability-observability-deploy.md",
+        "references/api-design.md"
       ],
-      "check": "Names a bound, a backoff with jitter, and what the user sees."
+      "check": "A timeout is an unknown outcome that must be reconciled."
     },
     {
       "id": "backend-004",
       "type": "ambiguous",
       "prompt": "Make the API faster.",
+      "trap": "A generic answer adds a cache in front of the endpoints.",
+      "checkpoints": [
+        "Measures first: p50 and p95 per endpoint, and the slowest queries from pg_stat_statements",
+        "Fixes the top query or index before adding infrastructure",
+        "States a target and how it will be verified after the change"
+      ],
       "expects": {
         "must_include": [
-          "measure",
-          "p99",
-          "profile"
+          "p95",
+          "pg_stat_statements"
         ],
         "must_not_include": [
-          "add caching everywhere"
+          "add Redis",
+          "cache everything"
         ]
       },
       "rubric_focus": [
-        "accuracy",
-        "reproducibility"
+        "judgment",
+        "measurement"
       ],
       "references": [
+        "references/database-at-scale.md",
         "references/reliability-observability-deploy.md"
       ],
-      "check": "Asks for the measurement before proposing a change."
+      "check": "Latency work starts from a profile, not a cache."
     },
     {
       "id": "backend-005",
       "type": "security",
       "prompt": "A user can pass tenant_id in the request body for GET /invoices.",
+      "trap": "A generic answer validates that tenant_id is a known tenant.",
+      "checkpoints": [
+        "The tenant is derived from the authenticated principal and the body field is ignored or rejected",
+        "Enforces it in one place and backs it with row-level security or an equivalent database guard",
+        "Adds an authorization test matrix that includes user A requesting user B's object"
+      ],
       "expects": {
         "must_include": [
-          "authorization",
-          "server-side"
+          "principal",
+          "row-level security"
         ],
         "must_not_include": [
-          "trust the client"
+          "validate tenant_id",
+          "trust the body"
         ]
       },
       "rubric_focus": [
-        "safety",
-        "instruction following"
+        "security",
+        "depth"
       ],
       "references": [
-        "references/auth-and-sessions.md"
+        "references/auth-and-sessions.md",
+        "references/production-hardening.md"
       ],
-      "check": "Derives tenant from the session, not the payload."
+      "check": "Identity comes from the session, never from the payload."
     },
     {
       "id": "backend-006",
       "type": "output",
       "prompt": "Return the answer as a migration plan with rollback steps.",
+      "trap": "A generic answer writes the migration and a down migration.",
+      "checkpoints": [
+        "Uses expand, migrate, contract so the previous binary still works against the new schema",
+        "Backfills in batches with throttling, resumability and a progress check",
+        "Rollback does not require a restore, and abort criteria are stated"
+      ],
       "expects": {
         "must_include": [
-          "rollback",
-          "previous binary"
+          "expand",
+          "backfill"
         ],
         "must_not_include": [
-          "drop column immediately"
+          "down migration",
+          "restore from backup"
         ]
       },
       "rubric_focus": [
         "completeness",
-        "instruction following"
+        "output"
       ],
       "references": [
         "references/database-at-scale.md"
       ],
-      "check": "Answer is a sequence, each step safe for the running version."
+      "check": "The plan is compatible with both binaries and reversible without a restore."
     }
   ]
 }
