@@ -25,6 +25,20 @@ Aim for fast, trustworthy feedback that catches the bugs you actually have. Choo
 5. **Run in CI** with parallelism, traces and screenshots on failure, and flake tracking.
 6. **Plan releases:** use `references/test-plan-template.md` and gates for migrations, rollback, and monitoring.
 
+## Run this first
+
+Two scripts make the difference between a test plan and a test you can run:
+
+```bash
+# Start the app (or the API and the app), wait for the ports, run the test, tear everything down.
+python3 scripts/with_server.py --server "npm run dev" --port 5173 -- python3 test_checkout.py
+
+# Print the roles and accessible names on a page, so locators come from the DOM, not from guesses.
+python3 scripts/discover.py http://localhost:5173/checkout
+```
+
+Both print `--help` and use the standard library, so they run before anything is installed. `discover.py` uses Playwright when it is available and falls back to raw HTML when it is not, and says which path it took.
+
 ## Decision shortcuts
 
 | Situation | Do this |
@@ -54,3 +68,5 @@ Aim for fast, trustworthy feedback that catches the bugs you actually have. Choo
 
 - `scripts/flake_report.py`: ranks the tests that flip between runs, from JUnit XML or Playwright JSON.
   `python3 scripts/flake_report.py test-results/*.json`
+- `scripts/with_server.py`: starts one or more local servers, waits for their ports, runs your test command, and kills the process groups on exit.
+- `scripts/discover.py`: prints role, accessible name and label for every interactive element, from the rendered page when Playwright is installed.
