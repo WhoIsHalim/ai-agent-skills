@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-06: 0 verified, 27 partial, 30 not yet covered, of 57.**
+**Coverage on 2026-12-06: 0 verified, 39 partial, 18 not yet covered, of 57.**
 
 Status legend:
 
@@ -57,23 +57,23 @@ Status legend:
 | Horn of Africa | Djibouti | partial (digital code seen, chapter unread) | `djibouti/data-protection-and-payments.md` |
 | Horn of Africa | Somalia | partial | `somalia/data-protection-and-payments.md` |
 | West and Central Africa | Benin | partial | `benin/data-protection-and-payments.md` |
-| West and Central Africa | Burkina Faso | not yet covered |  |
-| West and Central Africa | Cameroon | not yet covered |  |
-| West and Central Africa | Chad | not yet covered |  |
+| West and Central Africa | Burkina Faso | partial | `burkina-faso/data-protection-and-payments.md` |
+| West and Central Africa | Cameroon | partial | `cameroon/data-protection-and-payments.md` |
+| West and Central Africa | Chad | partial | `chad/data-protection-and-payments.md` |
 | West and Central Africa | Cote d'Ivoire | partial | `cote-divoire/data-protection-and-payments.md` |
-| West and Central Africa | Gabon | not yet covered |  |
-| West and Central Africa | Gambia | not yet covered |  |
-| West and Central Africa | Guinea | not yet covered |  |
-| West and Central Africa | Guinea-Bissau | not yet covered |  |
+| West and Central Africa | Gabon | partial | `gabon/data-protection-and-payments.md` |
+| West and Central Africa | Gambia | partial | `gambia/data-protection-and-payments.md` |
+| West and Central Africa | Guinea | partial | `guinea/data-protection-and-payments.md` |
+| West and Central Africa | Guinea-Bissau | partial | `guinea-bissau/data-protection-and-payments.md` |
 | West and Central Africa | Mali | partial | `mali/data-protection-and-payments.md` |
-| West and Central Africa | Mauritania | not yet covered |  |
-| West and Central Africa | Niger | not yet covered |  |
+| West and Central Africa | Mauritania | partial | `mauritania/data-protection-and-payments.md` |
+| West and Central Africa | Niger | partial | `niger/data-protection-and-payments.md` |
 | West and Central Africa | Nigeria | partial | `nigeria/data-protection-and-payments.md` |
 | West and Central Africa | Senegal | partial | `senegal/data-protection-and-payments.md` |
-| West and Central Africa | Sierra Leone | not yet covered |  |
-| West and Central Africa | Togo | not yet covered |  |
-| East and Southern Africa | Mozambique | not yet covered |  |
-| East and Southern Africa | Uganda | not yet covered |  |
+| West and Central Africa | Sierra Leone | partial | `sierra-leone/data-protection-and-payments.md` |
+| West and Central Africa | Togo | partial | `togo/data-protection-and-payments.md` |
+| East and Southern Africa | Mozambique | partial | `mozambique/data-protection-and-payments.md` |
+| East and Southern Africa | Uganda | partial | `uganda/data-protection-and-payments.md` |
 | Iran and Central Asia | Afghanistan | not yet covered |  |
 | Iran and Central Asia | Iran | not yet covered |  |
 | Iran and Central Asia | Kazakhstan | not yet covered |  |
