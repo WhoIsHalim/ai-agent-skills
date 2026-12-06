@@ -1,0 +1,64 @@
+{
+  "account": "example-b2b",
+  "promise": "practical reliability notes for people who run production services",
+  "posts": [
+    {
+      "date": "2026-12-07",
+      "platform": "linkedin",
+      "format": "text",
+      "hook": "Support replies went from 9 hours to 40 minutes, and it was not a staffing change.",
+      "caption": "We moved the two most common questions to a saved reply with the exact answer, and gave the team a rule: answer the question that was asked, not the one you wish had been asked. The queue emptied because the answers got shorter, not because anyone worked faster.",
+      "cta": "What is the question your support team answers most?",
+      "metric": "comments with substance",
+      "sources": [
+        "support queue export 2026-11-30"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "instagram",
+      "format": "carousel",
+      "hook": "Three edits that took 40 minutes to a 9-hour reply time",
+      "first_frame": "The queue dashboard before, with the 9-hour median highlighted",
+      "caption": "Slide 1: the median, not the average. Slide 2: the two questions that were 60% of the volume. Slide 3: the saved reply, written as a real answer. Slide 4: the rule that kept it short. Slide 5: the number a month later.",
+      "cta": "Save this if your queue is the bottleneck",
+      "metric": "saves",
+      "sources": [
+        "support queue export 2026-11-30"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "x",
+      "format": "text",
+      "hook": "A retry without jitter is a load amplifier with a friendly name.",
+      "caption": "A 2% timeout rate plus three retries plus no jitter turns into a synchronized herd every 30 seconds. Cap the attempts, add full jitter, and give retries their own budget so they cannot exceed a share of normal traffic.",
+      "cta": "What cap do you use?",
+      "metric": "replies",
+      "sources": [
+        "internal incident review 2026-11-18"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "tiktok",
+      "format": "video",
+      "hook": "This dashboard is lying to you.",
+      "first_frame": "A green 99.9% uptime tile, one number circled",
+      "caption": "Uptime counts the minutes the process answered. It does not count the minutes the answer was wrong. Two numbers fix it: the error rate on the endpoints people pay for, and the p99 of the slowest one.",
+      "cta": "Which number does your dashboard hide?",
+      "metric": "watch-through",
+      "sources": []
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "instagram",
+      "format": "image",
+      "hook": "The launch: one page, one job.",
+      "caption": "The new reliability checklist is live. One page, the checks that catch real outages, and the reason for each one.",
+      "cta": "Link in bio",
+      "metric": "link clicks",
+      "sources": []
+    }
+  ]
+}
