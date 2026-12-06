@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
-SOURCES = {".ts", ".tsx", ".js", ".py", ".sql", ".yml", ".yaml", ".sh", ".md"}
+SOURCES = {".ts", ".tsx", ".js", ".py", ".sql", ".yml", ".yaml", ".sh", ".md", ".json"}
 MIN_BASELINE_DEFECTS = 3
 
 
@@ -32,10 +32,13 @@ def load_checks(case: pathlib.Path):
 
 def read_side(case: pathlib.Path, side: str) -> str:
     d = case / side
+    files = [f for f in sorted(d.rglob("*")) if f.is_file() and f.suffix in SOURCES]
+    # A single data file is handed over as-is so JSON checks can parse it; code is labelled by path.
+    if len(files) == 1 and files[0].suffix == ".json":
+        return files[0].read_text(errors="replace")
     parts = []
-    for f in sorted(d.rglob("*")):
-        if f.is_file() and f.suffix in SOURCES:
-            parts.append(f"// {f.relative_to(d)}\n{f.read_text(errors='replace')}")
+    for f in files:
+        parts.append(f"// {f.relative_to(d)}\n{f.read_text(errors='replace')}")
     return "\n".join(parts)
 
 
