@@ -37,7 +37,7 @@ Both answers were written by the author, not two model runs: it measures the def
 
 ## Examples
 
-Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to run first; backend, code-review, devops and testing-qa also say what the example deliberately leaves out.
+Every skill ships runnable code in [`examples/`](examples) so the guidance can be checked instead of believed: eleven skills, eleven folders, each with a README that says what to run first and what the example deliberately leaves out.
 
 | Example | Runs with |
 |---|---|
