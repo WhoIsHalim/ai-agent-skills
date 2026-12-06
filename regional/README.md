@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-06: 0 verified, 39 partial, 18 not yet covered, of 57.**
+**Coverage on 2026-12-06: 0 verified, 49 partial, 8 not yet covered, of 57.**
 
 Status legend:
 
@@ -74,16 +74,16 @@ Status legend:
 | West and Central Africa | Togo | partial | `togo/data-protection-and-payments.md` |
 | East and Southern Africa | Mozambique | partial | `mozambique/data-protection-and-payments.md` |
 | East and Southern Africa | Uganda | partial | `uganda/data-protection-and-payments.md` |
-| Iran and Central Asia | Afghanistan | not yet covered |  |
-| Iran and Central Asia | Iran | not yet covered |  |
-| Iran and Central Asia | Kazakhstan | not yet covered |  |
-| Iran and Central Asia | Kyrgyzstan | not yet covered |  |
-| Iran and Central Asia | Tajikistan | not yet covered |  |
-| Iran and Central Asia | Turkmenistan | not yet covered |  |
-| Iran and Central Asia | Uzbekistan | not yet covered |  |
-| South Asia | Bangladesh | not yet covered |  |
-| South Asia | Maldives | not yet covered |  |
-| South Asia | Pakistan | not yet covered |  |
+| Iran and Central Asia | Afghanistan | partial | `afghanistan/data-protection-and-payments.md` |
+| Iran and Central Asia | Iran | partial | `iran/data-protection-and-payments.md` |
+| Iran and Central Asia | Kazakhstan | partial | `kazakhstan/data-protection-and-payments.md` |
+| Iran and Central Asia | Kyrgyzstan | partial | `kyrgyzstan/data-protection-and-payments.md` |
+| Iran and Central Asia | Tajikistan | partial | `tajikistan/data-protection-and-payments.md` |
+| Iran and Central Asia | Turkmenistan | partial | `turkmenistan/data-protection-and-payments.md` |
+| Iran and Central Asia | Uzbekistan | partial | `uzbekistan/data-protection-and-payments.md` |
+| South Asia | Bangladesh | partial | `bangladesh/data-protection-and-payments.md` |
+| South Asia | Maldives | partial | `maldives/data-protection-and-payments.md` |
+| South Asia | Pakistan | partial | `pakistan/data-protection-and-payments.md` |
 | Southeast Asia | Brunei | not yet covered |  |
 | Southeast Asia | Indonesia | not yet covered |  |
 | Southeast Asia | Malaysia | not yet covered |  |
