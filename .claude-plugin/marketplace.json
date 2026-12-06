@@ -1,0 +1,15 @@
+{
+  "name": "workbench",
+  "owner": {
+    "name": "Mohamed Abdelhalim",
+    "url": "https://github.com/WhoIsHalim"
+  },
+  "plugins": [
+    {
+      "name": "workbench",
+      "source": "./",
+      "description": "Eleven cross-checked skills for AI agents: backend, code review, content, security, data and AI, devops, mobile, social, testing, video and web design, each with references, a skill card and runnable examples.",
+      "version": "0.1.0"
+    }
+  ]
+}

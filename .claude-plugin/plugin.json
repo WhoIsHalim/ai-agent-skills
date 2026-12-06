@@ -1,14 +1,14 @@
 {
-  "name": "ai-agent-skills",
-  "displayName": "AI Agent Skills",
+  "name": "workbench",
+  "displayName": "Workbench",
   "version": "0.1.0",
   "description": "Eleven cross-checked skills for AI agents: backend, code review, content, security, data and AI, devops, mobile, social, testing, video and web design, each with references, a skill card and runnable examples.",
   "author": {
     "name": "Mohamed Abdelhalim",
     "url": "https://github.com/WhoIsHalim"
   },
-  "homepage": "https://github.com/WhoIsHalim/ai-agent-skills",
-  "repository": "https://github.com/WhoIsHalim/ai-agent-skills",
+  "homepage": "https://github.com/WhoIsHalim/workbench",
+  "repository": "https://github.com/WhoIsHalim/workbench",
   "license": "MIT",
   "keywords": [
     "agent-skills",
