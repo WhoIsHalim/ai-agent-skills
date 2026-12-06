@@ -27,9 +27,11 @@ Source: the Ministry of Justice's publication of the law text, read 2026-12-05.
 | A specialised body (الهيئة) licenses and regulates, including licences connected with electronic marketing, and marketing consent records must be kept for three years from the last send | verified |
 | Penalties include fines described in the Justice Ministry's summary as reaching 12 million Syrian pounds and imprisonment up to three years | verified (as summarised by the Ministry) |
 | The commencement article and the date the law took effect | **not verified** | the text's final article was not read |
-| Whether this law remains in force after the change of government in December 2024 | **not verified** | this is the single most important open question for Syria; do not assert either way |
+| Whether this law remains in force after the change of government in December 2024 | **assumed in force, not verified** | no official source confirms it after December 2024; this file treats the law as continuing in force by the maintainer's decision, stated here as an assumption rather than a verified fact |
 | Whether the specialised body has been constituted | **not verified** |
 | Payment coverage | **not verified** |
+
+**Assumption, stated plainly:** the maintainer of this pack has decided to treat Law No. 12 as continuing in force under the government that took over in December 2024. No official source confirms that after December 2024. Everything below is written on that assumption. If you need certainty before a launch, get it from the current Syrian authorities or from counsel, and do not cite this file as confirmation.
 
 The 72-hour breach clock is the most actionable fact in this file: it is shorter than most teams' internal escalation. If Syria is in scope, the incident path has to be able to reach a decision and a filing inside three days, not three weeks.
 
