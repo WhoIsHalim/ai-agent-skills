@@ -34,7 +34,7 @@ Make decisions with evidence. Measure load and data size, choose the simplest de
 | Schema patterns (multi-tenancy, JSONB, soft delete, time series), index types, query tuning, isolation and locks, queues in Postgres, zero-downtime migrations, pooling, replicas, partitioning, sharding, caching layers, datastore choice | `references/database-at-scale.md` |
 | Password hashing parameters, sessions, JWT pitfalls, OAuth, CORS, authorization testing | `references/auth-and-sessions.md` |
 | Resilience patterns, golden signals, config and secrets, deployment, incident habits | `references/reliability-observability-deploy.md` |
-| Exposing a backend to AI agents (MCP), consuming third-party APIs | `references/building-mcp-and-integrations.md` |
+| Exposing a backend to AI agents (MCP): v1 vs v2 SDK reality check, transport choice, tool design, error shapes, auth, evaluation, migration; consuming third-party APIs | `references/building-mcp-and-integrations.md` |
 
 ## Principles that hold at every scale
 
