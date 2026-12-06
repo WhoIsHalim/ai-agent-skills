@@ -29,3 +29,32 @@ Report the comparison only when both files exist, the prompts were identical, an
 ## What counts as a regression
 
 A drop on accuracy or safety in any case blocks a release. A drop on any other criterion needs a note in the pull request saying why the trade was made.
+
+## Traps and checkpoints
+
+A keyword floor is easy to pass by accident: an answer can name "contract tests" without deciding anything. Two fields fix that, and every case in a converted skill carries both.
+
+- `trap` records the plausible answer a generic model gives for that prompt, in one sentence. If the skill cannot beat the trap, the case is not testing the skill.
+- `checkpoints` are three to four binary statements a grader answers yes or no. They are written so the trapped answer scores zero: each one names a decision, a mechanism, or a failure the answer has to reach.
+
+Grading with checkpoints: save a results file whose entries are objects instead of strings.
+
+```json
+{
+  "testing-qa-001": {
+    "text": "the full response text",
+    "checkpoints": [true, false, true, false]
+  }
+}
+```
+
+`python3 evals/run.py --grade evals/results/testing-qa-with.json --skill testing-qa` then reports the keyword floor and the checkpoint score separately. The keyword floor stays as a cheap regression catch; the checkpoint score is the number that means something.
+
+Two rules for writing checkpoints:
+
+1. A checkpoint must be answerable from the response text alone, without knowing which condition the response came from.
+2. If the trapped answer would pass a checkpoint, the checkpoint is too soft. Rewrite it until the trap fails.
+
+## Baseline protocol
+
+A with-skill score means nothing alone. For any published comparison, record three files for the same prompts: `-without.json` (no skill), `-with.json` (skill loaded), and the same for a second model if one is available. Report the checkpoint score for each, and say which model and which date. Never publish a with-skill number without the without number beside it, and never publish a comparison whose prompts differed.
