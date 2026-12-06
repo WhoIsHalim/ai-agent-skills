@@ -4,6 +4,13 @@ This repo is a set of skills, not an application. How you install it depends on 
 
 ## Claude Code
 
+Two commands, no clone, and updates arrive when the repo changes:
+
+```bash
+/plugin marketplace add WhoIsHalim/workbench
+/plugin install workbench@workbench
+```
+
 The repo is laid out as a plugin: `skills/` at the root and a manifest at `.claude-plugin/plugin.json`, which is the standard layout Claude Code discovers.
 
 ```bash
