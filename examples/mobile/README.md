@@ -20,3 +20,10 @@ npx tsc --noEmit --strict --jsx react-jsx --target es2020 --moduleResolution bun
 ## What `syncQueue.ts` refuses to do
 
 It does not resolve a conflict by overwriting. It stops, keeps the mutation queued, and surfaces the server version, because the alternative is a user losing an edit they can see on screen.
+
+## What this is not
+
+- Not a runnable app. There is no React Native project, no bundler and no native module: the two files type-check against a shim so the patterns can be read in a minute.
+- Not a state library recommendation. The queue is plain TypeScript on purpose; swap in your own store and keep the ordering and conflict rules.
+- Not a conflict UI. It stops and surfaces the server version, which is the safe default; the screen that asks the user which edit wins is product work.
+- Not persistence. `syncQueue.ts` keeps mutations in memory; a real queue is written to disk before the request, or a crash loses the edit it was protecting.
