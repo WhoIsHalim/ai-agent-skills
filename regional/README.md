@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-05: 0 verified, 16 partial, 41 not yet covered, of 57.**
+**Coverage on 2026-12-05: 0 verified, 17 partial, 40 not yet covered, of 57.**
 
 Status legend:
 
@@ -48,7 +48,7 @@ Status legend:
 | Levant and Iraq | Palestine | partial | `palestine/data-protection-and-payments.md` |
 | Levant and Iraq | Syria | partial | `syria/data-protection-and-payments.md` |
 | North Africa | Algeria | partial | `algeria/data-protection-and-payments.md` |
-| North Africa | Egypt | partial (draft, law-firm sourced, needs re-sourcing) | `skills/backend/references/egypt-payments-and-data-protection.md` |
+| North Africa | Egypt | partial (regulator and law number from official source; regulations not yet read) | `egypt/data-protection-and-payments.md` |
 | North Africa | Libya | not yet covered |  |
 | North Africa | Morocco | partial | `morocco/data-protection-and-payments.md` |
 | North Africa | Sudan | not yet covered |  |
@@ -93,7 +93,7 @@ Status legend:
 | South America | Guyana | not yet covered |  |
 | South America | Suriname | not yet covered |  |
 
-Egypt currently lives inside the backend skill because it was written for that skill's audience. It moves here, and its facts move to official sources, when North Africa is worked.
+The older Egypt note inside the backend skill is kept for its payments detail; the regional Egypt file supersedes it for the law and the regulator.
 
 ## Language and script
 
