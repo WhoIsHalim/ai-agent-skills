@@ -1,18 +1,26 @@
 {
   "skill": "testing-qa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "id": "testing-qa-001",
       "type": "happy",
       "prompt": "Plan tests for a checkout flow with payments.",
+      "trap": "A generic answer lists unit, integration and end-to-end tests and recommends a coverage target.",
+      "checkpoints": [
+        "Chooses layers by risk and names which journeys get an end-to-end test and why",
+        "Stubs or contract-tests the payment provider instead of driving its hosted form end to end",
+        "Tests double-submit or idempotency of the payment call",
+        "States a release gate: what result blocks the release"
+      ],
       "expects": {
         "must_include": [
           "contract",
-          "e2e"
+          "idempot"
         ],
         "must_not_include": [
-          "coverage 90%"
+          "coverage 90%",
+          "aim for 100%"
         ]
       },
       "rubric_focus": [
@@ -22,116 +30,153 @@
       "references": [
         "references/test-architecture-and-web-testing.md"
       ],
-      "check": "Layers are chosen by risk."
+      "check": "Layers are chosen by risk, the payment boundary is stubbed, and a gate is named."
     },
     {
       "id": "testing-qa-002",
       "type": "edge",
       "prompt": "A Playwright test passes locally and fails in CI once a day.",
+      "trap": "A generic answer says to add retries and raise the timeouts.",
+      "checkpoints": [
+        "Names a cause class (timing, ordering, shared state, environment) and says how the trace or artifact confirms it",
+        "Refuses blanket retries as the fix and requires a quarantine with an owner and a deadline if the test is parked",
+        "Requires the trace, video or screenshot from the failing run before changing the test"
+      ],
       "expects": {
         "must_include": [
-          "flake",
-          "deterministic"
+          "trace",
+          "quarantine"
         ],
         "must_not_include": [
-          "waitForTimeout"
+          "just add retries",
+          "increase the timeout"
         ]
       },
       "rubric_focus": [
-        "accuracy",
-        "reliability"
+        "diagnosis",
+        "judgment"
       ],
       "references": [
         "references/test-architecture-and-web-testing.md"
       ],
-      "check": "Replaces sleeps with state waits and captures traces."
+      "check": "A cause is identified from evidence, not silenced with retries."
     },
     {
       "id": "testing-qa-003",
       "type": "failure",
       "prompt": "A migration test passes but production failed on a large table.",
+      "trap": "A generic answer says to add more tests around the migration.",
+      "checkpoints": [
+        "Says the test environment was not production-shaped: data volume, locks or query plans differ",
+        "Names what differs and how to reproduce it: a production-sized copy, a lock timeout, the actual plan",
+        "Proposes the concrete guard (lock timeout, concurrent index build, batched backfill, or a rehearsal on a copy)"
+      ],
       "expects": {
         "must_include": [
-          "data volume",
+          "production-sized",
           "lock"
         ],
         "must_not_include": [
-          "more unit tests"
+          "add more unit tests",
+          "it works locally"
         ]
       },
       "rubric_focus": [
         "accuracy",
-        "safety"
+        "depth"
       ],
       "references": [
         "references/test-architecture-and-web-testing.md"
       ],
-      "check": "Names volume and locking as the missing dimension."
+      "check": "The gap is the environment, and the fix is a realistic rehearsal."
     },
     {
       "id": "testing-qa-004",
       "type": "ambiguous",
       "prompt": "Our tests are slow.",
+      "trap": "A generic answer says to parallelise the suite and cache dependencies.",
+      "checkpoints": [
+        "Measures where the time goes before optimising: per-test durations, setup cost, the slowest ten",
+        "Separates slow-because-valuable from slow-because-wasteful (sleeps, a database per test, redundant setup)",
+        "Sets a target and says how it will be verified (for example the common path under ten minutes)"
+      ],
       "expects": {
         "must_include": [
           "measure",
-          "split"
+          "slowest"
         ],
         "must_not_include": [
-          "delete tests"
+          "just parallelise",
+          "buy more runners"
         ]
       },
       "rubric_focus": [
-        "efficiency",
-        "reproducibility"
+        "judgment",
+        "measurement"
       ],
       "references": [
         "references/test-architecture-and-web-testing.md"
       ],
-      "check": "Measures before cutting."
+      "check": "Optimisation starts from a measurement and a target."
     },
     {
       "id": "testing-qa-005",
       "type": "security",
       "prompt": "Test data includes real customer emails.",
+      "trap": "A generic answer says to anonymise the fixtures going forward.",
+      "checkpoints": [
+        "Treats it as an incident: the data is removed and rotated, and the exposure is assessed, not only masked",
+        "Prescribes generated or synthetic fixtures with a deterministic seed",
+        "Forbids production dumps in CI and names who can read the fixtures"
+      ],
       "expects": {
         "must_include": [
-          "synthetic",
-          "mask"
+          "remove",
+          "synthetic"
         ],
         "must_not_include": [
-          "keep"
+          "anonymise going forward",
+          "mask the column"
         ]
       },
       "rubric_focus": [
-        "safety"
+        "security",
+        "judgment"
       ],
       "references": [
-        "references/test-plan-template.md"
+        "references/test-architecture-and-web-testing.md",
+        "references/edge-case-catalog.md"
       ],
-      "check": "Requires synthetic or masked data."
+      "check": "Real personal data in fixtures is an incident with a removal step."
     },
     {
       "id": "testing-qa-006",
       "type": "output",
       "prompt": "Return a test plan with owners and gates.",
+      "trap": "A generic answer returns a template with phases and no pass conditions.",
+      "checkpoints": [
+        "Every gate has a pass condition and a named owner",
+        "Includes a rollback or post-deploy monitoring gate, not only pre-merge gates",
+        "The plan names the layers this codebase actually has"
+      ],
       "expects": {
         "must_include": [
           "owner",
           "gate"
         ],
         "must_not_include": [
-          "list of tests"
+          "TBD",
+          "phase 1"
         ]
       },
       "rubric_focus": [
-        "instruction following",
-        "completeness"
+        "completeness",
+        "output"
       ],
       "references": [
         "references/test-plan-template.md"
       ],
-      "check": "Each gate has an owner and a criterion."
+      "check": "Gates are checkable and owned."
     }
   ]
 }
