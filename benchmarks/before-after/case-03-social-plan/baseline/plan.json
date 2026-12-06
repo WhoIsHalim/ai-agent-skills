@@ -1,0 +1,32 @@
+{
+  "account": "example-b2b",
+  "posts": [
+    {
+      "date": "2026-12-07",
+      "platform": "instagram",
+      "format": "video",
+      "hook": "You won't believe what our support team did this week",
+      "caption": "Big news! Our support response time improved by 300% this quarter. Comment YES if you agree that speed matters.",
+      "cta": "Comment YES",
+      "metric": "likes"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "instagram",
+      "format": "image",
+      "hook": "We are excited to announce our new plan",
+      "caption": "Excited to share our new plan with everyone. More details soon.",
+      "cta": "Check the link in bio",
+      "metric": "reach"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "x",
+      "format": "text",
+      "hook": "This one weird trick will make your deploys stop failing and your team will thank you forever for it",
+      "caption": "Nobody talks about this. Ship it and watch what happens.",
+      "cta": "Follow for more",
+      "metric": "impressions"
+    }
+  ]
+}
