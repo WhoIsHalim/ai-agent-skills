@@ -4,6 +4,28 @@ All notable changes to this repo are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- `benchmarks/before-after/`: two cases (a flaky Playwright checkout test, an MCP server over an orders API) each answered from the common defaults and from the skill, with checks that encode the rules. `run.py` scores both, writes `results/latest.md`, and gates CI.
+- `skills/testing-qa/scripts/with_server.py`: starts one or more local servers, waits for their ports, runs a test command, and kills the process groups on exit.
+- `skills/testing-qa/scripts/discover.py`: prints role, accessible name and label for every interactive element, from the rendered page when Playwright is available and from raw HTML when it is not.
+- `examples/testing-qa/console_and_network.py`: console, page error, failed request and 4xx/5xx capture, attached before navigation.
+- Traps and checkpoints on all 66 eval cases (200 checkpoints), and a checkpoint grader in `evals/run.py`.
+
+### Changed
+
+- `skills/backend/references/building-mcp-and-integrations.md` rewritten against the v2 SDK: package split, `registerTool`, `serveStdio` and `createMcpHandler`, transport choice, tool design, error shapes, auth, evaluation, migration.
+- `skills/backend/references/auth-and-sessions.md` expanded from 36 to 149 lines against the OWASP password storage and session management cheat sheets, read 2026-12-06.
+- `skills/backend/references/reliability-observability-deploy.md` expanded from 37 to 135 lines: timeout hierarchy, retry budgets, error budget policy, worked alerts, shutdown.
+- `skills/testing-qa/SKILL.md` opens with a "Run this first" block.
+- Eval files carry `version: 0.2.0` and the trap/checkpoint shape; `evals/rubric.md` documents the trap rules and the baseline protocol.
+
+### Fixed
+
+- The before/after MCP answer imported the v1 SDK package; it is now a v2 server, and the harness checks for a v1 import.
+- README stated example prerequisites that were false once there were eleven examples, and a README-contents claim that only four example folders met. Both now say what is true.
+
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
