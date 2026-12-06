@@ -25,7 +25,7 @@ regional/
 
 **Scope: the 57 member states of the Organisation of Islamic Cooperation.** That list contains every Arab League state, so it is the widest reading of "Arab and Islamic countries" and the one this pack uses. Every country on it appears below, including the ones with no file, so a partial pack cannot be mistaken for full coverage.
 
-**Coverage on 2026-12-05: 0 verified, 10 partial, 47 not yet covered, of 57.**
+**Coverage on 2026-12-05: 0 verified, 13 partial, 44 not yet covered, of 57.**
 
 Status legend:
 
@@ -41,12 +41,12 @@ Status legend:
 | Gulf and Arabian Peninsula | Qatar | partial | `qatar/data-protection-and-payments.md` |
 | Gulf and Arabian Peninsula | Saudi Arabia | partial | `saudi/data-protection-and-payments.md` |
 | Gulf and Arabian Peninsula | United Arab Emirates | partial | `uae/data-protection-and-payments.md` |
-| Gulf and Arabian Peninsula | Yemen | not yet covered |  |
-| Levant and Iraq | Iraq | not yet covered |  |
+| Gulf and Arabian Peninsula | Yemen | partial (no statute found; search trail documented) | `yemen/data-protection-and-payments.md` |
+| Levant and Iraq | Iraq | partial (no statute found; search trail documented) | `iraq/data-protection-and-payments.md` |
 | Levant and Iraq | Jordan | partial | `jordan/data-protection-and-payments.md` |
 | Levant and Iraq | Lebanon | partial | `lebanon/data-protection-and-payments.md` |
 | Levant and Iraq | Palestine | partial | `palestine/data-protection-and-payments.md` |
-| Levant and Iraq | Syria | not yet covered |  |
+| Levant and Iraq | Syria | partial | `syria/data-protection-and-payments.md` |
 | North Africa | Algeria | not yet covered |  |
 | North Africa | Egypt | partial (draft, law-firm sourced, needs re-sourcing) | `skills/backend/references/egypt-payments-and-data-protection.md` |
 | North Africa | Libya | not yet covered |  |
