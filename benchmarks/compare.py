@@ -64,7 +64,7 @@ def main():
     own = measure_self()
     rows = []
     for repo in data["repos"]:
-        if repo["repo"] == "WhoIsHalim/ai-agent-skills":
+        if repo["repo"] == "WhoIsHalim/workbench":
             repo = dict(repo)
             repo["skill_folders"] = own["skills"]
             repo["frontmatter_fields"] = own["frontmatter_fields"]
@@ -91,7 +91,7 @@ def main():
     for key, value in own.items():
         print(f"  {key:20} {value}")
 
-    missing = [r["repo"] for r in rows if r.get("eval_tooling_inside_skill") is None and r["repo"] != "WhoIsHalim/ai-agent-skills"]
+    missing = [r["repo"] for r in rows if r.get("eval_tooling_inside_skill") is None and r["repo"] != "WhoIsHalim/workbench"]
     if missing:
         print(f"\nnot checked: {', '.join(missing)}. Run the same API reads against them before drawing a conclusion.")
     print("\nStars measure attention, not quality. The columns that matter are the ones with a yes or a no.")
